@@ -708,3 +708,125 @@ dialog[open] { animation: dialog-arrive 420ms var(--motion-ease) both; }
   .event-times p:last-child { justify-content: flex-end; }
   .hero-actions .text-link { justify-content: flex-end; }
 }
+
+/* IMPLEMENTATION 05.2 — one continuous landscape for the final editorial chapter.
+   The landscape belongs to the shared wrapper, never to an individual column. */
+.venue-chapter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--ivory);
+}
+.venue-chapter::before,
+.venue-chapter::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.venue-chapter::before {
+  z-index: -2;
+  inset: 0 0 82px;
+  background: url("assets/valley-mist-soft.webp") 34% 56% / auto 100% no-repeat;
+  filter: grayscale(.78);
+  opacity: .74;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 76%, transparent 100%);
+}
+.venue-chapter::after {
+  z-index: -1;
+  inset: 0;
+  /* Soft, continuous areas of light, not panels behind individual elements. */
+  background:
+    radial-gradient(ellipse 96% 15% at 50% 10%, rgb(242 230 217 / 91%), rgb(242 230 217 / 55%) 45%, transparent 100%),
+    radial-gradient(ellipse 100% 30% at 50% 51%, rgb(242 230 217 / 97%), rgb(242 230 217 / 86%) 53%, transparent 100%),
+    radial-gradient(ellipse 88% 15% at 50% 77%, rgb(242 230 217 / 94%), rgb(242 230 217 / 55%) 55%, transparent 100%);
+}
+.venue-chapter .light-section { background: transparent; }
+.venue-chapter .accreditation::before { content: none; }
+.venue-chapter .venue-landscape { display: none; }
+.venue-chapter .venue-information { padding-bottom: clamp(138px, 42vw, 205px); }
+.venue-chapter .accreditation { padding-block: clamp(42px, 6vw, 76px); }
+/* Secondary action: same rectangular geometry as the purchase CTA, clear hierarchy. */
+.venue-chapter .venue-site-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: min(100%, 285px);
+  min-height: var(--cta-height);
+  margin-top: 16px;
+  padding: 10px 16px;
+  border: 1px solid var(--wine);
+  background: rgb(242 230 217 / 94%);
+  color: var(--wine);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: .035em;
+  line-height: 1.1;
+  text-decoration: none;
+  text-align: center;
+  text-transform: uppercase;
+}
+.venue-chapter .venue-site-arrow {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.4;
+}
+.venue-chapter .venue-site-button:hover,
+.venue-chapter .venue-site-button:active {
+  background: var(--wine);
+  color: var(--ivory);
+}
+.venue-chapter .venue-site-button:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 4px;
+}
+.venue-chapter .venue-site-button--faq {
+  width: min(100%, 240px);
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 16px;
+}
+.venue-chapter .venue-site-button--footer {
+  justify-self: center;
+  width: min(100%, 230px);
+  min-height: 44px;
+  margin: 0;
+  padding-inline: 10px;
+  font-size: 16px;
+  gap: 8px;
+}
+@media (max-width: 599px) {
+  .venue-chapter .venue-site-button--footer {
+    width: 100%;
+    font-size: 14px;
+    letter-spacing: .01em;
+    padding-inline: 6px;
+    gap: 6px;
+  }
+  .venue-chapter .venue-site-button--footer .venue-site-arrow {
+    width: 14px;
+    height: 14px;
+    flex-basis: 14px;
+  }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .venue-chapter::before { background-size: cover; background-position: center 60%; }
+}
+@media (min-width: 1000px) {
+  .venue-chapter::before {
+    inset: 0 0 65px;
+    background-size: cover;
+    background-position: center 64%;
+    opacity: .86;
+  }
+  .venue-chapter::after {
+    background:
+      radial-gradient(ellipse 46% 57% at 79% 32%, rgb(242 230 217 / 98%) 0%, rgb(242 230 217 / 87%) 53%, transparent 100%),
+      radial-gradient(ellipse 30% 24% at 50% 77%, rgb(242 230 217 / 94%), rgb(242 230 217 / 57%) 49%, transparent 100%),
+      radial-gradient(ellipse 36% 23% at 22% 13%, rgb(242 230 217 / 84%), transparent 100%);
+  }
+  .venue-chapter .venue-information {
+    padding: 0 clamp(28px, 4vw, 62px) 172px 0;
+  }
+}
