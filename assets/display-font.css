@@ -1,0 +1,5 @@
+/* Carol Gothic Regular. Copyright (c) 2015 ParaType.
+   Designers: Alexandra Korolkova and Alexandra Lubovenko.
+   Licensed for meintal1919.ru; use under the supplied ParaType Web EULA. */
+@font-face { font-family: "Carol Gothic"; src: url("vendor/56d3addcc26c615d76f21e7e540c2647.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+:root { --font-display: "Carol Gothic", "Brahms Gotisch Cyr", Georgia, serif; --display-scale: 1.15; --display-leading: .930435; --display-tracking: -.01em; --menu-display-leading: 1.043478; --menu-display-tracking: -.01em; }

@@ -1,21 +1,169 @@
 const infoDialog = document.querySelector('#information-dialog');
 const navDialog = document.querySelector('#navigation-dialog');
-const panelTitles = { tickets: 'Билеты', accreditation: 'Аккредитация', collection: 'Коллекция MEIN TAL 1919' };
-document.querySelectorAll('[data-panel]').forEach(button => {
-  button.addEventListener('click', () => {
+const menuToggle = document.querySelector('#mobile-menu-toggle');
+const dialogs = [navDialog, infoDialog];
+const panelTitles = { tickets: 'Билеты', accreditation: 'Аккредитация' };
+let savedScrollY = null;
+let returnFocus = null;
+
+function syncScrollLock() {
+  const isOpen = dialogs.some(dialog => dialog.open);
+  if (isOpen && savedScrollY === null) {
+    savedScrollY = window.scrollY;
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.classList.add('dialog-open');
+  } else if (!isOpen && savedScrollY !== null) {
+    const scrollY = savedScrollY;
+    savedScrollY = null;
+    document.body.classList.remove('dialog-open');
+    document.body.style.top = '';
+    window.scrollTo({ top: scrollY, behavior: 'instant' });
+  }
+  menuToggle.setAttribute('aria-expanded', String(navDialog.open));
+}
+function openDialog(dialog, trigger) {
+  returnFocus = navDialog.contains(trigger) ? menuToggle : trigger;
+  // Open the new modal before closing the menu to keep scroll/focus contained.
+  dialog.showModal();
+  if (dialog !== navDialog && navDialog.open) navDialog.close();
+  syncScrollLock();
+}
+function showInformation(section, trigger) {
+  document.querySelector('#information-title').textContent = panelTitles[section] || 'MEIN TAL 1919';
+  document.querySelector('#information-description').textContent = 'Информация скоро появится.';
+  openDialog(infoDialog, trigger);
+}
+menuToggle.addEventListener('click', () => openDialog(navDialog, menuToggle));
+document.querySelectorAll('[data-close]').forEach(button => {
+  button.addEventListener('click', () => button.closest('dialog').close());
+});
+// A real timed scroll rather than a browser-dependent scrollIntoView/focus race.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const motionToggle = document.querySelector('#motion-toggle');
+let motionChoice = null;
+try { motionChoice = localStorage.getItem('meintal-motion-05-1'); } catch (_) {}
+let scrollFrame = 0;
+const motionEnabled = () => motionChoice === 'on' || (motionChoice !== 'off' && !reducedMotion.matches);
+function stopScroll() { if (scrollFrame) cancelAnimationFrame(scrollFrame); scrollFrame = 0; }
+function syncMotion() {
+  document.documentElement.classList.toggle('motion-off', !motionEnabled());
+  document.documentElement.classList.toggle('motion-override', motionChoice === 'on');
+  motionToggle.hidden = false;
+  motionToggle.setAttribute('aria-pressed', String(!motionEnabled()));
+  motionToggle.textContent = motionEnabled() ? 'Анимация: вкл' : 'Анимация: выкл';
+  motionToggle.title = reducedMotion.matches && motionChoice !== 'on' ? 'Уменьшенное движение включено в системе. Нажмите для явного включения эффектов.' : 'Переключить движение на сайте';
+  if (!motionEnabled()) stopScroll();
+}
+motionToggle.addEventListener('click', () => {
+  motionChoice = motionEnabled() ? 'off' : 'on';
+  try { localStorage.setItem('meintal-motion-05-1', motionChoice); } catch (_) {}
+  syncMotion();
+});
+reducedMotion.addEventListener('change', syncMotion); syncMotion();
+for (const kind of ['wheel', 'touchstart', 'pointerdown']) window.addEventListener(kind, stopScroll, {passive:true});
+window.addEventListener('keydown', event => { if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) stopScroll(); });
+function animateTo(target, done = () => {}) {
+  stopScroll();
+  const from = window.scrollY;
+  const to = Math.max(0, Math.min(from + target.getBoundingClientRect().top, document.documentElement.scrollHeight - innerHeight));
+  if (!motionEnabled() || Math.abs(to - from) < 2) { window.scrollTo({top:to,behavior:'instant'}); done(); return; }
+  const duration = Math.min(1450, Math.max(850, Math.abs(to - from) * .48));
+  const begin = performance.now();
+  function frame(now) {
+    const t = Math.min(1,(now-begin)/duration);
+    const eased = t < .5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+    window.scrollTo({top:from+(to-from)*eased,behavior:'instant'});
+    scrollFrame = t < 1 ? requestAnimationFrame(frame) : 0;
+    if (t === 1) done();
+  }
+  scrollFrame = requestAnimationFrame(frame);
+}
+// Internal navigation works for every hash link, including logo, skip link and footer.
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const hash = link.getAttribute('href');
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    returnFocus = null;
     if (navDialog.open) navDialog.close();
-    document.querySelector('#information-title').textContent = panelTitles[button.dataset.panel];
-    document.querySelector('#information-description').textContent = 'Информация скоро появится.';
-    infoDialog.showModal();
+    syncScrollLock();
+    if (location.hash !== hash) { try { history.pushState(null,'',hash); } catch (_) {} }
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
+    animateTo(target, () => target.focus({preventScroll:true}));
   });
 });
-document.querySelector('#mobile-menu-toggle').addEventListener('click', () => navDialog.showModal());
-document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
-document.querySelectorAll('[data-nav-close]').forEach(link => link.addEventListener('click', () => navDialog.close()));
-for (const dialog of [infoDialog, navDialog]) {
+// Never hide content before script execution; reveal effects are progressively enhanced.
+if ('IntersectionObserver' in window) {
+  const hero = document.querySelector('#hero');
+  const heroObserver = new IntersectionObserver(([entry]) => hero.classList.toggle('out-of-view',!entry.isIntersecting));
+  heroObserver.observe(hero);
+  const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    if (motionEnabled()) entry.target.classList.add('reveal-active');
+    reveal.unobserve(entry.target);
+  }),{threshold:.12});
+  document.querySelectorAll('.about-heading,.press-column-main,.press-column-quote,.categories-inner,.purchase-inner .display-title,.ticket-column,.venue-information,.visit-information,.accreditation-inner').forEach(el=>reveal.observe(el));
+}
+for (const dialog of dialogs) {
+  // Native dialog handles Escape and makes the rest of the document inert.
+  // Explicitly wrap Tab at both ends; otherwise Chrome can focus browser chrome.
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      .filter(element => element.getClientRects().length > 0);
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (!first) return;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  dialog.addEventListener('close', () => {
+    syncScrollLock();
+    if (!dialogs.some(item => item.open) && returnFocus?.isConnected) {
+      returnFocus.focus({ preventScroll: true });
+      returnFocus = null;
+    }
+  });
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const { left, top, right, bottom } = dialog.getBoundingClientRect();
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
   });
 }
+matchMedia('(min-width: 1100px)').addEventListener('change', event => {
+  if (event.matches && navDialog.open) {
+    returnFocus = document.querySelector('#header-brand');
+    navDialog.close();
+  }
+});
+
+// Final sales/accreditation actions deliberately have no external integration.
+document.querySelectorAll('[data-information]').forEach(button => {
+  button.addEventListener('click', () => showInformation(button.dataset.information, button));
+});
+
+// Native button activation, a short expand/collapse transition, accurate ARIA state.
+const faqAnimations = new WeakMap();
+document.querySelectorAll('.faq-trigger').forEach(button => {
+  button.addEventListener('click', () => {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    const opening = button.getAttribute('aria-expanded') !== 'true';
+    const currentHeight = panel.hidden ? 0 : panel.getBoundingClientRect().height;
+    const old = faqAnimations.get(panel); if (old) old.cancel();
+    button.setAttribute('aria-expanded',String(opening));
+    if (opening) { panel.hidden = false; panel.inert = false; }
+    else { if (panel.contains(document.activeElement)) button.focus({preventScroll:true}); panel.inert = true; }
+    if (!motionEnabled() || typeof panel.animate !== 'function') { panel.hidden = !opening; panel.inert = !opening; return; }
+    const finalHeight = opening ? panel.getBoundingClientRect().height : 0;
+    const anim = panel.animate([{height:currentHeight+'px',opacity:currentHeight?1:0,overflow:'hidden'},{height:finalHeight+'px',opacity:opening?1:0,overflow:'hidden'}],{duration:420,easing:'cubic-bezier(.22,.61,.36,1)'});
+    faqAnimations.set(panel,anim);
+    anim.onfinish = () => { if(faqAnimations.get(panel) !== anim) return; panel.hidden = !opening; panel.inert = !opening; faqAnimations.delete(panel); };
+  });
+});

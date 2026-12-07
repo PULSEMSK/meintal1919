@@ -2,62 +2,183 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#242625">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#242424">
   <title>MEIN TAL 1919 — Maison Suzanna Bars · 24 марта 2027</title>
-  <meta name="description" content="MEIN TAL 1919 — показ новой коллекции Maison Suzanna Bars. 24 марта 2027. Сбор гостей в 19:00, начало показа в 20:00. Дресс-код Black Tie.">
+  <meta name="description" content="MEIN TAL 1919 — показ новой коллекции Maison Suzanna Bars. 24 марта 2027. Сбор 19:00, показ 20:00. RODINA MOSKVA. Дресс-код BLACK TIE.">
   <meta property="og:title" content="MEIN TAL 1919 — Maison Suzanna Bars">
-  <meta property="og:description" content="24 марта 2027 · Сбор 19:00 · Начало 20:00 · Black Tie">
+  <meta property="og:description" content="24 марта 2027 · Сбор 19:00 · Показ 20:00 · RODINA MOSKVA · BLACK TIE">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://meintal1919.ru/">
   <link rel="canonical" href="https://meintal1919.ru/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/inter-regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/suzanna.webp" as="image">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="preload" href="assets/cormorant-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/forest-hero.webp" as="image" fetchpriority="high" media="(min-width: 1100px)">
+  <link rel="preload" href="assets/forest-mobile.webp" as="image" fetchpriority="high" media="(max-width: 1099px)">
+  <link rel="stylesheet" href="styles.css?v=05.1">
+  <link rel="stylesheet" href="assets/display-font.css?v=05.1">
+  <script src="app.js?v=05.1" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#event-details">К информации о показе</a>
   <main id="show" class="landing">
-    <section class="hero" aria-labelledby="campaign-title">
-      <div class="landscape" aria-hidden="true"></div>
-      <img id="suzanna-portrait" class="portrait" src="assets/suzanna.webp" width="1437" height="1785" alt="Сьюзанна Барс в белом костюме с красной перевязью" fetchpriority="high">
+    <section id="hero" class="hero" aria-labelledby="campaign-title">
+      <div id="hero-forest" class="hero-forest" aria-hidden="true"></div>
+      <div class="hero-mist" aria-hidden="true"></div>
+      <div class="hero-mist hero-mist-secondary" aria-hidden="true"></div>
       <header id="site-header" class="site-header">
-        <a class="brand" href="#show" aria-label="Maison Suzanna Bars — начало страницы">
-          <img class="brand-lettering" src="assets/brand-lettering.webp" alt="Maison Suzanna Bars" width="1559" height="97">
-          <img class="brand-needle" src="assets/brand-needle.svg" alt="" aria-hidden="true">
-        </a>
-        <nav class="desktop-nav" aria-label="Основная навигация">
-          <a href="#show">Показ</a>
-          <button type="button" data-panel="collection">Коллекция</button>
-          <button type="button" data-panel="accreditation">Аккредитация</button>
+        <a id="header-brand" class="brand" href="#show" data-section-link aria-label="Maison Suzanna Bars — начало страницы"><img src="assets/maison-original-cream.svg" alt="Maison Suzanna Bars" width="520" height="300"></a>
+        <nav id="desktop-navigation" class="desktop-nav" aria-label="Основная навигация">
+          <a id="nav-about" href="#about" data-section-link>О показе</a>
+          <a id="nav-tickets" href="#tickets" data-section-link>Билеты</a>
+          <a id="nav-contacts" href="#contacts" data-section-link>Контакты</a>
+          <a id="nav-accreditation" href="#accreditation" data-section-link>Аккредитация</a>
         </nav>
-        <button id="header-tickets" class="button button-outline" type="button" data-panel="tickets">Купить билеты</button>
-        <button id="mobile-menu-toggle" class="menu-toggle" type="button" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="navigation-dialog"><span></span><span></span></button>
+        <a id="header-tickets" class="button button-ivory header-tickets" href="#ticket-purchase" data-section-link>Купить билет</a>
+        <button id="mobile-menu-toggle" class="menu-toggle" type="button" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="navigation-dialog" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </header>
       <div id="campaign-artwork" class="campaign">
-        <p class="eyebrow">Показ новой коллекции</p>
-        <h1 id="campaign-title"><span class="sr-only">MEIN TAL 1919</span><img class="campaign-name" src="assets/mein-tal.webp" width="545" height="166" alt="" aria-hidden="true"><img class="campaign-year" src="assets/1919.webp" width="355" height="223" alt="" aria-hidden="true"></h1>
+        <h1 id="campaign-title">
+          <span class="sr-only">MEIN TAL 1919 — показ Maison Suzanna Bars</span>
+          <img id="campaign-name" class="campaign-name" src="assets/mein-tal-poster-cream.webp" width="1670" height="455" alt="" aria-hidden="true" fetchpriority="high">
+          <img id="campaign-year" class="campaign-year" src="assets/1919-poster-wine.webp" width="1810" height="1540" alt="" aria-hidden="true" fetchpriority="high">
+        </h1>
+      </div>
+      <picture id="portrait-layer" class="portrait-layer">
+        <source media="(min-width: 1100px)" srcset="assets/suzanna-portrait-clean.webp">
+        <img id="suzanna-portrait" class="portrait" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="682" height="2161" alt="Сюзанна Барс в светлом костюме" decoding="async">
+      </picture>
+      <div id="event-details" class="event-details" tabindex="-1" aria-label="Дата, время и место показа">
+        <div class="event-information">
+          <time id="event-date" class="event-date" datetime="2027-03-24">24 МАРТА 2027</time>
+          <div id="event-times" class="event-times">
+            <p id="gathering-time"><span>Сбор</span><time datetime="19:00">19:00</time></p>
+            <p id="show-time"><span>Показ</span><time datetime="20:00">20:00</time></p>
+          </div>
+          <div id="event-venue" class="event-venue"><p class="venue-name">RODINA MOSKVA</p><p id="event-address" class="venue-address">Мясницкая улица, 13с1</p></div>
+          <p id="dress-code" class="dress-code">Дресс-код <span>BLACK TIE</span></p>
+        </div>
+        <div id="hero-actions" class="hero-actions">
+          <a id="primary-tickets" class="button button-ivory" href="#ticket-purchase" data-section-link>Купить билет</a>
+          <a id="primary-accreditation" class="text-link" href="#accreditation" data-section-link>Аккредитация</a>
+        </div>
       </div>
     </section>
-    <section id="event-details" class="invitation" aria-label="Дата, время и билеты">
-      <div class="invitation-inner">
-        <time id="event-date" class="event-date" datetime="2027-03-24"><span class="date-day">24</span><span class="date-month-year"><span class="date-month">Марта</span><span class="date-year">2027</span></span></time>
-        <div id="gathering-time" class="event-field gathering"><span class="field-label">Сбор гостей</span><time class="field-value" datetime="19:00">19:00</time></div>
-        <div id="show-time" class="event-field start"><span class="field-label">Начало показа</span><time class="field-value" datetime="20:00">20:00</time></div>
-        <div id="dress-code" class="event-field dress"><span class="field-label">Дресс-код</span><span class="field-value">Black Tie</span></div>
-        <button id="primary-tickets" class="button button-primary" type="button" data-panel="tickets"><span>Купить билеты</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <section id="about" class="about light-section" aria-labelledby="about-title" tabindex="-1">
+      <div class="about-landscape" aria-hidden="true"><img src="assets/valley-mist-soft.webp" width="1536" height="1024" alt="" loading="lazy"></div>
+      <div id="about-opening" class="about-opening section-inner">
+        <p class="section-label">О показе</p>
+        <div id="about-heading" class="about-heading">
+          <h2 id="about-title" class="display-title"><span>Моя долина</span><span>Моя память</span></h2>
+        </div>
+      </div>
+      <img id="about-ruins" class="about-ruins atmosphere" src="assets/abbey-ruins-soft.webp" width="1254" height="1254" alt="" aria-hidden="true" loading="lazy">
+      <div id="about-editorial" class="about-editorial section-inner">
+        <div id="press-release" class="press-release">
+          <div class="press-column press-column-main">
+          <p id="press-introduction" class="press-introduction">Модный Дом Maison Suzanna Bars (@maison_suzannabars) анонсирует выход новой концептуальной коллекции под названием «Mein Tal 1919» (с нем. - «Моя долина») <time id="press-date" class="press-date" datetime="2027-03-24T20:00">24 МАРТА 2027 года, 20:00</time></p>
+          <div class="press-story"><p id="press-story">Показ станет беспрецедентным событием, в рамках которого Сюзанна Барс впервые откроет публике личные хроники своей прошлой жизни, уходящей корнями в Англию 1919 года</p><p id="press-show">Шоу выходит за рамки традиционного модного высказывания, превращая подиум в портал между эпохами</p></div>
+          </div>
+          <div class="press-column press-column-quote">
+          <p id="press-concept" class="press-concept">В основе концепции лежит не историческая стилизация, а прямая ретроспекция - воспроизведение эстетического кода, который дизайнер хранит в своей памяти</p>
+          <figure id="suzanna-quotation" class="suzanna-quotation">
+            <blockquote><p id="press-quote"><span class="quote-opening">«Я не создаю образы - я их вспоминаю»</span> «Этот показ - мой способ открыть людям дверь в мою прошлую жизнь. Я помню воздух Англии 1919 года, его плотность и туман. „Mein Tal“ - это моё возвращение домой. Я живу здесь сегодня, но моя сила и мой вкус черпаются из того времени»</p></blockquote>
+            <figcaption id="press-author">Сюзанна Барс</figcaption>
+          </figure>
+          </div>
+          <a id="about-buy-ticket" class="button button-wine chapter-buy" href="#ticket-purchase" data-section-link>Купить билет</a>
+        </div>
       </div>
     </section>
+    <section id="tickets" class="ticket-categories light-section" aria-labelledby="categories-title" tabindex="-1">
+      <div id="ticket-categories" class="section-inner categories-inner">
+        <h2 id="categories-title" class="display-title">Категории билетов</h2>
+        <div id="ticket-categories-content" class="categories-content"><p id="categories-notice">Информация о категориях и продаже скоро появится.</p></div>
+      </div>
+    </section>
+    <section id="ticket-purchase" class="ticket-purchase" aria-labelledby="ticket-title" tabindex="-1">
+      <div class="section-inner purchase-inner">
+        <h2 id="ticket-title" class="display-title"><span>До встречи</span><span>на показе</span></h2>
+        <div id="ticket-column" class="ticket-column">
+          <div id="invitation-ticket" class="invitation-ticket">
+            <img id="ticket-maison-logo" class="ticket-logo" src="assets/maison-original-dark.svg" width="520" height="300" alt="Maison Suzanna Bars" loading="lazy">
+            <span class="ticket-rule" aria-hidden="true"></span>
+            <time id="ticket-date" class="ticket-date" datetime="2027-03-24">24 МАРТА 2027</time>
+            <div class="ticket-times"><p>Сбор <time datetime="19:00">19:00</time></p><p>Показ <time datetime="20:00">20:00</time></p></div>
+            <p id="ticket-venue" class="ticket-venue">RODINA MOSKVA</p>
+            <span class="ticket-rule" aria-hidden="true"></span>
+          </div>
+          <button id="ticket-purchase-button" class="button button-ivory final-buy" type="button" data-information="tickets" aria-haspopup="dialog" aria-controls="information-dialog">Купить билет</button>
+          <p id="ticket-sales-notice" class="ticket-sales-notice">Информация о продаже скоро появится</p>
+        </div>
+      </div>
+    </section>
+    <section id="contacts" class="contacts light-section" aria-labelledby="contacts-title" tabindex="-1">
+      <div class="section-inner contacts-inner">
+        <div id="venue-information" class="venue-information">
+          <h2 id="contacts-title" class="display-title">Место встречи</h2>
+          <p id="contacts-venue" class="contacts-venue">RODINA MOSKVA</p>
+          <p id="contacts-address" class="contacts-address">Мясницкая улица, 13с1</p>
+          <a id="venue-website" class="editorial-link" href="https://rodinamoskva.com/" target="_blank" rel="noopener noreferrer"><span class="editorial-link-label">Сайт площадки</span> <span class="editorial-link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (откроется в новой вкладке)</span></a>
+          <img id="venue-landscape" class="venue-landscape atmosphere" src="assets/valley-mist-soft.webp" width="1536" height="1024" alt="" aria-hidden="true" loading="lazy">
+        </div>
+        <div id="visit-information" class="visit-information">
+          <time id="contacts-date" class="contacts-date" datetime="2027-03-24">24 МАРТА 2027</time>
+          <div id="contacts-times" class="contacts-times"><p>Сбор <time datetime="19:00">19:00</time></p><p>Показ <time datetime="20:00">20:00</time></p></div>
+          <p id="contacts-dress" class="contacts-dress">Дресс-код <span>BLACK TIE</span></p>
+          <div id="faq" class="faq" aria-label="Вопросы о посещении показа">
+            <div class="faq-item"><h3><button id="faq-buy-trigger" class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-buy-answer">Как купить билет<span class="faq-symbol" aria-hidden="true"></span></button></h3><div id="faq-buy-answer" class="faq-answer" role="region" aria-labelledby="faq-buy-trigger" hidden><p>Информация о покупке билетов появится позже.</p><a id="faq-buy-link" class="editorial-link" href="#ticket-purchase" data-section-link><span class="editorial-link-label">Купить билет</span> <span class="editorial-link-arrow" aria-hidden="true">↗</span></a></div></div>
+            <div class="faq-item"><h3><button id="faq-route-trigger" class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-route-answer">Как добраться<span class="faq-symbol" aria-hidden="true"></span></button></h3><div id="faq-route-answer" class="faq-answer" role="region" aria-labelledby="faq-route-trigger" hidden><p>RODINA MOSKVA<br>Мясницкая улица, 13с1</p><a id="faq-venue-link" class="editorial-link" href="https://rodinamoskva.com/" target="_blank" rel="noopener noreferrer"><span class="editorial-link-label">Сайт площадки</span> <span class="editorial-link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (откроется в новой вкладке)</span></a></div></div>
+            <div class="faq-item"><h3><button id="faq-refund-trigger" class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-refund-answer">Как сделать возврат<span class="faq-symbol" aria-hidden="true"></span></button></h3><div id="faq-refund-answer" class="faq-answer" role="region" aria-labelledby="faq-refund-trigger" hidden><p>Информация о возврате билетов появится позже.</p></div></div>
+          </div>
+          <a id="contacts-buy-ticket" class="button button-wine chapter-buy contacts-buy" href="#ticket-purchase" data-section-link>Купить билет</a>
+        </div>
+      </div>
+    </section>
+    <section id="accreditation" class="accreditation light-section" aria-labelledby="accreditation-title" tabindex="-1">
+      <div class="section-inner accreditation-inner">
+        <h2 id="accreditation-title" class="display-title">Для прессы и медиа</h2>
+        <button id="accreditation-button" class="button button-wine" type="button" data-information="accreditation" aria-haspopup="dialog" aria-controls="information-dialog">Аккредитация</button>
+      </div>
+    </section>
+    <footer id="site-footer" class="site-footer light-section">
+      <div class="section-inner footer-inner">
+        <a id="footer-maison" class="footer-maison" href="#show" data-section-link aria-label="Maison Suzanna Bars — начало страницы"><img src="assets/maison-original-dark.svg" width="520" height="300" alt="Maison Suzanna Bars" loading="lazy"></a>
+        <a id="footer-rodina" class="footer-rodina" href="https://rodinamoskva.com/" target="_blank" rel="noopener noreferrer" aria-label="RODINA MOSKVA — сайт площадки (откроется в новой вкладке)"><img src="assets/rodina-logo-original.svg" width="80" height="100" alt="RODINA MOSKVA" loading="lazy"></a>
+        <a id="footer-venue-link" class="editorial-link" href="https://rodinamoskva.com/" target="_blank" rel="noopener noreferrer"><span class="editorial-link-label">Сайт площадки</span> <span class="editorial-link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (откроется в новой вкладке)</span></a>
+        <a id="back-to-top" class="back-to-top" href="#show" data-section-link>Наверх <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="motion-preferences section-inner"><button id="motion-toggle" type="button" aria-pressed="false" hidden>Анимация: вкл</button></div>
+      <div class="section-inner footer-action"><a id="footer-buy-ticket" class="button button-wine footer-buy-ticket" href="#ticket-purchase" data-section-link>Купить билет</a></div>
+    </footer>
   </main>
   <dialog id="navigation-dialog" class="navigation-dialog" aria-labelledby="navigation-title">
-    <div class="dialog-top"><p id="navigation-title">Maison Suzanna Bars</p><button class="close-dialog" type="button" data-close aria-label="Закрыть меню">×</button></div>
-    <nav aria-label="Мобильная навигация"><a href="#show" data-nav-close>Показ</a><button data-panel="collection">Коллекция</button><button data-panel="accreditation">Аккредитация</button><button data-panel="tickets">Купить билеты</button></nav>
+    <div id="menu-content" class="menu-content">
+      <div class="dialog-top">
+        <span id="navigation-title" class="sr-only">Меню Maison Suzanna Bars</span>
+        <a id="menu-brand" class="brand" href="#show" data-nav-close aria-label="Maison Suzanna Bars — начало страницы"><img src="assets/maison-original-cream.svg" alt="Maison Suzanna Bars" width="520" height="300"></a>
+        <button id="menu-close" class="menu-close" type="button" data-close aria-label="Закрыть меню" autofocus><span>Закрыть</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4 28 28M4 28 28 4"/></svg></button>
+      </div>
+      <nav id="mobile-navigation" class="mobile-nav" aria-label="Мобильная навигация">
+        <a id="menu-about" href="#about" data-section-link><span class="menu-number" aria-hidden="true">01</span><span class="menu-item-title">О показе</span></a>
+        <a id="menu-tickets" href="#tickets" data-section-link><span class="menu-number" aria-hidden="true">02</span><span class="menu-item-title">Билеты</span></a>
+        <a id="menu-contacts" href="#contacts" data-section-link><span class="menu-number" aria-hidden="true">03</span><span class="menu-item-title">Контакты</span></a>
+        <a id="menu-accreditation" href="#accreditation" data-section-link><span class="menu-number" aria-hidden="true">04</span><span class="menu-item-title">Аккредитация</span></a>
+      </nav>
+      <div id="menu-event-details" class="menu-event-details">
+        <time id="menu-event-date" class="menu-date" datetime="2027-03-24">24 МАРТА 2027</time>
+        <div class="menu-times"><p>Сбор <time datetime="19:00">19:00</time></p><p>Показ <time datetime="20:00">20:00</time></p></div>
+        <p class="menu-venue">RODINA MOSKVA</p><p class="menu-address">Мясницкая улица, 13с1</p><p class="menu-dress">Дресс-код <span>BLACK TIE</span></p>
+        <a id="menu-buy-ticket" class="button button-ivory menu-buy-ticket" href="#ticket-purchase" data-section-link>Купить билет <svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10h28m-8-8 8 8-8 8"/></svg></a>
+      </div>
+      <div id="menu-footer" class="menu-footer"><span>MEIN TAL 1919</span><img src="assets/rodina-logo-original.svg" width="80" height="100" alt="RODINA MOSKVA"></div>
+    </div>
   </dialog>
   <dialog id="information-dialog" class="information-dialog" aria-labelledby="information-title" aria-describedby="information-description">
-    <button class="close-dialog" type="button" data-close aria-label="Закрыть">×</button>
+    <button id="information-close" class="close-dialog" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4 28 28M4 28 28 4"/></svg></button>
     <p class="dialog-brand">Maison Suzanna Bars</p><h2 id="information-title">Билеты</h2><p id="information-description">Информация скоро появится.</p>
-    <form method="dialog"><button class="button dialog-button">Понятно</button></form>
+    <form method="dialog"><button id="information-dismiss" class="button dialog-button">Понятно</button></form>
   </dialog>
 </body>
 </html>
