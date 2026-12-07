@@ -30,7 +30,7 @@ function openDialog(dialog, trigger) {
 }
 function showInformation(section, trigger) {
   document.querySelector('#information-title').textContent = panelTitles[section] || 'MEIN TAL 1919';
-  document.querySelector('#information-description').textContent = 'Информация скоро появится.';
+  document.querySelector('#information-description').textContent = section === 'accreditation' ? 'Приём заявок на аккредитацию пока не открыт.' : 'Онлайн-продажа билетов на сайте пока не открыта.';
   openDialog(infoDialog, trigger);
 }
 menuToggle.addEventListener('click', () => openDialog(navDialog, menuToggle));
