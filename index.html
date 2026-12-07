@@ -16,9 +16,10 @@
   <link rel="preload" href="assets/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/forest-hero.webp" as="image" fetchpriority="high" media="(min-width: 1100px)">
   <link rel="preload" href="assets/forest-mobile.webp" as="image" fetchpriority="high" media="(max-width: 1099px)">
-  <link rel="stylesheet" href="styles.css?v=06.0">
+  <link rel="stylesheet" href="styles.css?v=07.0">
   <link rel="stylesheet" href="assets/display-font.css?v=05.1">
-  <script src="app.js?v=06.0" defer></script>
+  <script src="integrations.js?v=07.0" defer></script>
+  <script src="app.js?v=07.0" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#event-details">К информации о показе</a>
@@ -35,7 +36,7 @@
           <a id="nav-contacts" href="#contacts" data-section-link>Контакты</a>
           <a id="nav-accreditation" href="#accreditation" data-section-link>Аккредитация</a>
         </nav>
-        <a id="header-tickets" class="button button-ivory header-tickets" href="#ticket-purchase" data-section-link>Купить билет</a>
+        <a id="header-tickets" class="button button-ivory header-tickets" href="#ticket-purchase" data-section-link data-buy-ticket>Купить билет</a>
         <button id="mobile-menu-toggle" class="menu-toggle" type="button" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="navigation-dialog" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </header>
       <div id="campaign-artwork" class="campaign">
@@ -60,7 +61,7 @@
           <p id="dress-code" class="dress-code">Дресс-код <span>BLACK TIE</span></p>
         </div>
         <div id="hero-actions" class="hero-actions">
-          <a id="primary-tickets" class="button button-ivory" href="#ticket-purchase" data-section-link>Купить билет</a>
+          <a id="primary-tickets" class="button button-ivory" href="#ticket-purchase" data-section-link data-buy-ticket>Купить билет</a>
           <a id="primary-accreditation" class="text-link" href="#accreditation" data-section-link>Аккредитация</a>
         </div>
       </div>
@@ -87,7 +88,7 @@
             <figcaption id="press-author">Сюзанна Барс</figcaption>
           </figure>
           </div>
-          <a id="about-buy-ticket" class="button button-wine chapter-buy" href="#ticket-purchase" data-section-link>Купить билет</a>
+          <a id="about-buy-ticket" class="button button-wine chapter-buy" href="#ticket-purchase" data-section-link data-buy-ticket>Купить билет</a>
         </div>
       </div>
     </section>
@@ -96,23 +97,23 @@
         <h2 id="categories-title" class="display-title">Категории билетов</h2>
         <div id="ticket-categories-content" class="categories-content">
           <ul class="tariff-list" aria-label="Билетные категории и цены">
-            <li id="category-standard" class="tariff-row"><div class="tariff-heading"><span class="tariff-number" aria-hidden="true">01</span><h3>STANDARD</h3></div><p class="tariff-description">Входной билет · без посадочного места</p><p class="tariff-price">7 000 ₽</p></li>
-            <li id="category-seated" class="tariff-row"><div class="tariff-heading"><span class="tariff-number" aria-hidden="true">02</span><h3>SEATED</h3></div><p class="tariff-description">Посадочное место во 2–3 ряду</p><p class="tariff-price">14 000 ₽</p></li>
-            <li id="category-vip" class="tariff-row"><div class="tariff-heading"><span class="tariff-number" aria-hidden="true">03</span><h3>VIP</h3></div><p class="tariff-description">Входной билет с VIP-пакетом</p><p class="tariff-price">20 000 ₽</p></li>
-            <li id="category-vip-seated" class="tariff-row"><div class="tariff-heading"><span class="tariff-number" aria-hidden="true">04</span><h3>VIP SEATED</h3></div><p class="tariff-description">Посадочное место во 2–3 ряду с VIP-пакетом</p><p class="tariff-price">30 000 ₽</p></li>
-            <li id="category-front-row" class="tariff-row"><div class="tariff-heading"><span class="tariff-number" aria-hidden="true">05</span><h3>FRONT ROW</h3></div><p class="tariff-description">Посадочное место в первом ряду с VIP-пакетом</p><p class="tariff-price">45 000 ₽</p></li>
+            <li id="category-standard" class="tariff-row"><div class="tariff-heading"><span class="tariff-number" aria-hidden="true">01</span><h3>STANDARD</h3></div><p class="tariff-description">Входной билет без посадочного места</p><p class="tariff-price">7 000 ₽</p></li>
+            <li id="category-seated" class="tariff-row"><div class="tariff-heading"><span class="tariff-number" aria-hidden="true">02</span><h3>SEATED</h3></div><p class="tariff-description">Персональное место во втором или третьем ряду</p><p class="tariff-price">14 000 ₽</p></li>
+            <li id="category-front-row" class="tariff-row"><div class="tariff-heading"><span class="tariff-number" aria-hidden="true">03</span><h3>FRONT ROW</h3></div><p class="tariff-description">Персональное место в первом ряду</p><p class="tariff-price">25 000 ₽</p></li>
+            <li id="category-vip-front-row" class="tariff-row tariff-premium"><div class="tariff-heading"><span class="tariff-number" aria-hidden="true">04</span><h3>VIP FRONT ROW</h3></div><p class="tariff-description">Персональное место в первом ряду и VIP-пакет</p><p class="tariff-price">45 000 ₽</p></li>
           </ul>
           <div class="tariff-extras">
             <section id="vip-package" class="tariff-extra" aria-labelledby="vip-package-title">
               <h3 id="vip-package-title">VIP-ПАКЕТ</h3>
               <p>Фуршет в отдельной VIP-зоне, встреча с дизайнером Сюзанной Барс, автограф-сессия и профессиональная фотосъёмка.</p>
-              <p class="tariff-note">Входит в категории VIP, VIP SEATED и FRONT ROW. Количество VIP-пакетов ограничено.</p>
+              <p class="tariff-note">Входит в категорию VIP FRONT ROW. Количество VIP-билетов ограничено.</p>
             </section>
             <section id="afterparty" class="tariff-extra" aria-labelledby="afterparty-title">
               <div class="tariff-extra-heading"><h3 id="afterparty-title">AFTERPARTY</h3><p class="tariff-price">+3 000 ₽</p></div>
-              <p>Дополнительная опция к основному билету. Отдельно от билета на показ не продаётся.</p>
+              <p>Камерное продолжение вечера для гостей показа. Участие предлагается отдельно владельцам билетов. Самостоятельный входной билет на AFTERPARTY не предусмотрен.</p>
             </section>
           </div>
+          <div class="category-action"><a id="categories-buy-ticket" class="button button-wine chapter-buy" href="#ticket-purchase" data-section-link data-buy-ticket>Купить билет</a></div>
         </div>
       </div>
     </section>
@@ -128,7 +129,7 @@
             <p id="ticket-venue" class="ticket-venue">RODINA MOSKVA</p>
             <span class="ticket-rule" aria-hidden="true"></span>
           </div>
-          <button id="ticket-purchase-button" class="button button-ivory final-buy" type="button" data-information="tickets" aria-haspopup="dialog" aria-controls="information-dialog">Купить билет</button>
+          <button id="ticket-purchase-button" class="button button-ivory final-buy" type="button" aria-haspopup="dialog" aria-controls="information-dialog" data-buy-ticket>Купить билет</button>
         </div>
       </div>
     </section>
@@ -146,18 +147,19 @@
           <div id="contacts-times" class="contacts-times"><p>Сбор <time datetime="19:00">19:00</time></p><p>Показ <time datetime="20:00">20:00</time></p></div>
           <p id="contacts-dress" class="contacts-dress">Дресс-код <span>BLACK TIE</span></p>
           <div id="faq" class="faq" aria-label="Вопросы о посещении показа">
-            <div class="faq-item"><h3><button id="faq-buy-trigger" class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-buy-answer">Как купить билет<span class="faq-symbol" aria-hidden="true"></span></button></h3><div id="faq-buy-answer" class="faq-answer" role="region" aria-labelledby="faq-buy-trigger" hidden><p>Выберите категорию билета на сайте и нажмите «Купить билет». После открытия онлайн-продажи оформление будет проходить через QTickets: укажите электронную почту, выберите доступные билеты и оплатите заказ.</p><p>Электронные билеты поступят на указанный email. Сохраните их на телефоне и предъявите при входе. Если письмо не пришло, проверьте папку «Спам» или обратитесь в поддержку <a class="faq-contact-link" href="mailto:support@qtickets.ru">support@qtickets.ru</a>.</p><a id="faq-buy-link" class="button venue-site-button venue-site-button--faq" href="#tickets" data-section-link>Категории билетов</a></div></div>
+            <div class="faq-item"><h3><button id="faq-buy-trigger" class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-buy-answer">Как купить билет<span class="faq-symbol" aria-hidden="true"></span></button></h3><div id="faq-buy-answer" class="faq-answer" role="region" aria-labelledby="faq-buy-trigger" hidden><p>Нажмите «Купить билет», выберите стоячую зону или свободное место на схеме зала, укажите контактные данные и оплатите заказ в билетном виджете.</p><p>После успешной оплаты электронный билет поступит на указанный при оформлении email. Сохраните его на телефоне и предъявите при входе. Если письмо не пришло, проверьте папку «Спам» и обратитесь к билетному оператору, указанному при покупке.</p><a id="faq-buy-link" class="button venue-site-button venue-site-button--faq" href="#ticket-purchase" data-section-link data-buy-ticket>Купить билет</a></div></div>
             <div class="faq-item"><h3><button id="faq-route-trigger" class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-route-answer">Как добраться<span class="faq-symbol" aria-hidden="true"></span></button></h3><div id="faq-route-answer" class="faq-answer" role="region" aria-labelledby="faq-route-trigger" hidden><p>Показ пройдёт в RODINA MOSKVA по адресу: Мясницкая улица, 13с1. От станций метро «Лубянка» и «Чистые пруды» — около 10 минут пешком. Также можно приехать на такси.</p><p>Сбор гостей в 19:00, начало показа в 20:00.</p><a id="faq-venue-link" class="button venue-site-button venue-site-button--faq" href="https://yandex.ru/maps/?text=RODINA%20MOSKVA%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9C%D1%8F%D1%81%D0%BD%D0%B8%D1%86%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2013%D1%811" target="_blank" rel="noopener noreferrer"><span>Яндекс Карты</span><svg class="venue-site-arrow" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11" stroke-linecap="square" stroke-linejoin="miter"/></svg><span class="sr-only"> (откроется в новой вкладке)</span></a></div></div>
-            <div class="faq-item"><h3><button id="faq-refund-trigger" class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-refund-answer">Как сделать возврат<span class="faq-symbol" aria-hidden="true"></span></button></h3><div id="faq-refund-answer" class="faq-answer" role="region" aria-labelledby="faq-refund-trigger" hidden><p>Откройте письмо с электронными билетами и ознакомьтесь с условиями возврата. На странице возврата QTickets введите номер заказа или билета и email, указанный при покупке.</p><p>Если самостоятельный возврат недоступен, напишите организатору: <a class="faq-contact-link" href="mailto:job.suzannabars@gmail.com">job.suzannabars@gmail.com</a>. Укажите название мероприятия, номер заказа, email покупки, какие билеты хотите вернуть и причину возврата.</p><p>Сумма и сроки возврата определяются условиями оферты и применимым законодательством.</p><a id="faq-refund-link" class="button venue-site-button venue-site-button--faq" href="https://qtickets.ru/refund" target="_blank" rel="noopener noreferrer"><span>Оформить возврат</span><svg class="venue-site-arrow" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11" stroke-linecap="square" stroke-linejoin="miter"/></svg><span class="sr-only"> (откроется в новой вкладке)</span></a></div></div>
+            <div class="faq-item"><h3><button id="faq-refund-trigger" class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-refund-answer">Как сделать возврат<span class="faq-symbol" aria-hidden="true"></span></button></h3><div id="faq-refund-answer" class="faq-answer" role="region" aria-labelledby="faq-refund-trigger" hidden><p>Для возврата билета ознакомьтесь с условиями оферты в письме с билетом и воспользуйтесь способом возврата, указанным билетным оператором. Если нужна помощь организатора, напишите на <a class="faq-contact-link" href="mailto:job.suzannabars@gmail.com">job.suzannabars@gmail.com</a>.</p><p>Укажите название мероприятия, номер заказа, email покупки, какие билеты хотите вернуть и причину обращения. Сумма и сроки возврата определяются условиями оферты и применимым законодательством.</p><a id="faq-refund-link" class="button venue-site-button venue-site-button--faq" href="mailto:job.suzannabars@gmail.com?subject=MEIN%20TAL%201919%20%E2%80%94%20%D0%B2%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%82">Написать организатору</a></div></div>
             <div class="faq-item"><h3><button id="faq-dress-trigger" class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-dress-answer">Что означает BLACK TIE<span class="faq-symbol" aria-hidden="true"></span></button></h3><div id="faq-dress-answer" class="faq-answer" role="region" aria-labelledby="faq-dress-trigger" hidden><p>BLACK TIE — формальный вечерний дресс-код. Рекомендуем классический смокинг с чёрной бабочкой, белой сорочкой и вечерней обувью или длинное вечернее платье, элегантное коктейльное платье либо нарядный вечерний костюм.</p><p>Предпочтительны сдержанные цвета и лаконичные аксессуары. Просим избегать спортивной и повседневной одежды.</p></div></div>
           </div>
-          <a id="contacts-buy-ticket" class="button button-wine chapter-buy contacts-buy" href="#ticket-purchase" data-section-link>Купить билет</a>
+          <a id="contacts-buy-ticket" class="button button-wine chapter-buy contacts-buy" href="#ticket-purchase" data-section-link data-buy-ticket>Купить билет</a>
         </div>
       </div>
     </section>
     <section id="accreditation" class="accreditation light-section" aria-labelledby="accreditation-title" tabindex="-1">
       <div class="section-inner accreditation-inner">
         <h2 id="accreditation-title" class="display-title">Для прессы и медиа</h2>
+        <p class="accreditation-copy">Для представителей СМИ, фотографов, блогеров и других гостей, желающих получить аккредитацию. Заявки рассматриваются индивидуально. Подтверждение и дальнейшая коммуникация — в Telegram.</p>
         <button id="accreditation-button" class="button button-wine" type="button" data-information="accreditation" aria-haspopup="dialog" aria-controls="information-dialog">Аккредитация</button>
       </div>
     </section>
@@ -169,7 +171,7 @@
         <a id="back-to-top" class="back-to-top" href="#show" data-section-link>Наверх <span aria-hidden="true">↑</span></a>
       </div>
       <div class="motion-preferences section-inner"><button id="motion-toggle" type="button" aria-pressed="false" hidden>Анимация: вкл</button></div>
-      <div class="section-inner footer-action"><a id="footer-buy-ticket" class="button button-wine footer-buy-ticket" href="#ticket-purchase" data-section-link>Купить билет</a></div>
+      <div class="section-inner footer-action"><a id="footer-buy-ticket" class="button button-wine footer-buy-ticket" href="#ticket-purchase" data-section-link data-buy-ticket>Купить билет</a></div>
     </footer>
     </div>
   </main>
@@ -190,7 +192,7 @@
         <time id="menu-event-date" class="menu-date" datetime="2027-03-24">24 МАРТА 2027</time>
         <div class="menu-times"><p>Сбор <time datetime="19:00">19:00</time></p><p>Показ <time datetime="20:00">20:00</time></p></div>
         <p class="menu-venue">RODINA MOSKVA</p><p class="menu-address">Мясницкая улица, 13с1</p><p class="menu-dress">Дресс-код <span>BLACK TIE</span></p>
-        <a id="menu-buy-ticket" class="button button-ivory menu-buy-ticket" href="#ticket-purchase" data-section-link>Купить билет <svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10h28m-8-8 8 8-8 8"/></svg></a>
+        <a id="menu-buy-ticket" class="button button-ivory menu-buy-ticket" href="#ticket-purchase" data-section-link data-buy-ticket>Купить билет <svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10h28m-8-8 8 8-8 8"/></svg></a>
       </div>
       <div id="menu-footer" class="menu-footer"><span>MEIN TAL 1919</span><img src="assets/rodina-logo-original.svg" width="80" height="100" alt="RODINA MOSKVA"></div>
     </div>

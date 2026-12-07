@@ -198,8 +198,8 @@ dialog::backdrop { background: rgb(36 36 36 / 82%); }
   .hero-actions .text-link { font-size: 21px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  html:not(.motion-override) { scroll-behavior: auto; }
+  html:not(.motion-override) *, html:not(.motion-override) *::before, html:not(.motion-override) *::after { transition: none !important; }
 }
 
 /* IMPLEMENTATION 02: light editorial chapters, with the approved hero unchanged. */
@@ -881,4 +881,63 @@ dialog[open] { animation: dialog-arrive 420ms var(--motion-ease) both; }
   .tariff-number { font-size: 16px; }
   .tariff-extras { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--editorial-gap); }
   .tariff-extra + .tariff-extra { border-top: 0; padding-top: 0; border-left: 1px solid var(--line-dark); padding-left: var(--editorial-gap); }
+}
+
+/* IMPLEMENTATION 07 — agreed ticket grid and final editorial composition. */
+.tariff-row.tariff-premium .tariff-price { color: var(--wine); }
+.tariff-premium h3 { font-weight: 700; }
+.tariff-extras { margin-top: clamp(28px, 4vw, 54px); }
+.category-action { margin-top: clamp(26px, 3.5vw, 45px); }
+.category-action .button { min-width: min(100%, 240px); }
+.accreditation-copy { max-width: 590px; margin: 20px auto 0; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.35; }
+.accreditation .button { margin-top: 23px; }
+.venue-chapter .faq-answer .venue-site-button { max-width: 100%; }
+.venue-chapter .faq-answer .venue-site-button span { min-width: 0; }
+/* The press chapter has the same broad atmospheric depth as the venue chapter.
+   Keep the approved archival ruin art and allow the landscape to breathe. */
+.about::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -2;
+  inset: 0;
+  background: url("assets/valley-mist-soft.webp") center bottom / cover no-repeat;
+  opacity: .24;
+  filter: grayscale(.88);
+  mask-image: linear-gradient(180deg, transparent 3%, #000 39%, #000 76%, transparent 100%);
+}
+.about .about-landscape { display: none; }
+.about .about-ruins { z-index: -1; right: 0; top: 0; width: min(48vw, 235px); opacity: .5; }
+@media (min-width: 760px) {
+  .about::before { background-position: center 70%; opacity: .30; }
+  .about .about-ruins { width: min(39vw, 450px); opacity: .67; }
+}
+@media (min-width: 1000px) {
+  .about::before {
+    background-position: center 64%;
+    opacity: .37;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 37%, #000 76%, transparent 100%);
+  }
+  .about::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 74% 52% at 50% 65%, rgb(242 230 217 / 92%), rgb(242 230 217 / 63%) 63%, transparent 100%);
+  }
+  .about .about-ruins { z-index: -1; width: min(40vw, 540px); opacity: .79; }
+}
+/* Atmospheric movement begins immediately and is independent of scroll scripts.
+   Reduced motion and the user's explicit setting remain authoritative. */
+.hero-mist { animation: fog-flow 7s linear infinite alternate; }
+.hero-mist-secondary { animation: fog-flow-back 10s ease-in-out infinite alternate; }
+@keyframes fog-flow { from { transform: translate3d(-10%,0,0); opacity: .66; } to { transform: translate3d(33%,5%,0) scale(1.1); opacity: .97; } }
+@keyframes fog-flow-back { from { transform: translate3d(22%,3%,0); opacity: .48; } to { transform: translate3d(-25%,-4%,0) scale(1.12); opacity: .88; } }
+@media (max-width: 420px) {
+  .tariff-heading { gap: 8px; }
+  .tariff-row h3 { font-size: 19px; }
+  .tariff-price { font-size: 22px; }
+  .tariff-description { padding-left: 23px; }
+  .venue-chapter .venue-site-button--faq { width: min(100%, 270px); }
 }

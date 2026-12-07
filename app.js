@@ -28,9 +28,10 @@ function openDialog(dialog, trigger) {
   if (dialog !== navDialog && navDialog.open) navDialog.close();
   syncScrollLock();
 }
+const integrations = window.MEINTAL_INTEGRATIONS || {};
 function showInformation(section, trigger) {
   document.querySelector('#information-title').textContent = panelTitles[section] || 'MEIN TAL 1919';
-  document.querySelector('#information-description').textContent = section === 'accreditation' ? 'Приём заявок на аккредитацию пока не открыт.' : 'Онлайн-продажа билетов на сайте пока не открыта.';
+  document.querySelector('#information-description').textContent = section === 'accreditation' ? 'Приём заявок через Telegram пока не открыт.' : 'Продажа билетов пока не открыта.';
   openDialog(infoDialog, trigger);
 }
 menuToggle.addEventListener('click', () => openDialog(navDialog, menuToggle));
@@ -41,7 +42,7 @@ document.querySelectorAll('[data-close]').forEach(button => {
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const motionToggle = document.querySelector('#motion-toggle');
 let motionChoice = null;
-try { motionChoice = localStorage.getItem('meintal-motion-05-1'); } catch (_) {}
+try { motionChoice = localStorage.getItem('meintal-motion-preference'); } catch (_) {}
 let scrollFrame = 0;
 const motionEnabled = () => motionChoice === 'on' || (motionChoice !== 'off' && !reducedMotion.matches);
 function stopScroll() { if (scrollFrame) cancelAnimationFrame(scrollFrame); scrollFrame = 0; }
@@ -49,14 +50,14 @@ function syncMotion() {
   document.documentElement.classList.toggle('motion-off', !motionEnabled());
   document.documentElement.classList.toggle('motion-override', motionChoice === 'on');
   motionToggle.hidden = false;
-  motionToggle.setAttribute('aria-pressed', String(!motionEnabled()));
+  motionToggle.setAttribute('aria-pressed', String(motionEnabled()));
   motionToggle.textContent = motionEnabled() ? 'Анимация: вкл' : 'Анимация: выкл';
   motionToggle.title = reducedMotion.matches && motionChoice !== 'on' ? 'Уменьшенное движение включено в системе. Нажмите для явного включения эффектов.' : 'Переключить движение на сайте';
   if (!motionEnabled()) stopScroll();
 }
 motionToggle.addEventListener('click', () => {
   motionChoice = motionEnabled() ? 'off' : 'on';
-  try { localStorage.setItem('meintal-motion-05-1', motionChoice); } catch (_) {}
+  try { localStorage.setItem('meintal-motion-preference', motionChoice); } catch (_) {}
   syncMotion();
 });
 reducedMotion.addEventListener('change', syncMotion); syncMotion();
@@ -78,10 +79,35 @@ function animateTo(target, done = () => {}) {
   }
   scrollFrame = requestAnimationFrame(frame);
 }
+// All purchase buttons share one adapter. While sales are closed, anchor CTAs
+// lead to the main ticket chapter and its final button gives an honest status.
+function configuredHttpsUrl(value) {
+  try { const u = new URL(value); return u.protocol === 'https:' ? u.href : null; } catch (_) { return null; }
+}
+function openTicketPurchase(trigger) {
+  const url = configuredHttpsUrl(integrations.ticketUrl);
+  if (typeof window.MEINTAL_OPEN_TICKETS === 'function') {
+    if (navDialog.open) { returnFocus = null; navDialog.close(); syncScrollLock(); }
+    try { window.MEINTAL_OPEN_TICKETS(trigger); } catch (error) {
+      console.error('Ticket widget failed to open', error);
+      if (url) location.assign(url); else showInformation('tickets', trigger);
+    }
+    return true;
+  }
+  if (url) { location.assign(url); return true; }
+  if (trigger.tagName === 'BUTTON') { showInformation('tickets', trigger); return true; }
+  return false;
+}
+document.querySelectorAll('[data-buy-ticket]').forEach(trigger => {
+  trigger.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (openTicketPurchase(trigger)) event.preventDefault();
+  });
+});
 // Internal navigation works for every hash link, including logo, skip link and footer.
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     const hash = link.getAttribute('href');
     const target = document.getElementById(hash.slice(1));
     if (!target) return;
@@ -144,9 +170,16 @@ matchMedia('(min-width: 1100px)').addEventListener('change', event => {
   }
 });
 
-// Final sales/accreditation actions deliberately have no external integration.
+// Accreditation is independent of ticketing. Do not open an unfinished bot flow.
 document.querySelectorAll('[data-information]').forEach(button => {
-  button.addEventListener('click', () => showInformation(button.dataset.information, button));
+  button.addEventListener('click', () => {
+    const url = configuredHttpsUrl(integrations.accreditationUrl);
+    if (button.dataset.information === 'accreditation' && integrations.accreditationReady === true && url) {
+      location.assign(url);
+      return;
+    }
+    showInformation(button.dataset.information, button);
+  });
 });
 
 // Native button activation, a short expand/collapse transition, accurate ARIA state.
