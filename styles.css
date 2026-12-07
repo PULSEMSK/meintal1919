@@ -1027,3 +1027,49 @@ dialog[open] { animation: dialog-arrive 420ms var(--motion-ease) both; }
   .contacts-date { text-align: center; }
   .contacts-dress { text-align: center; }
 }
+
+/* 07.2 — correct the screenshot's undersized schedule captions and inset alignment.
+   The two time groups meet the same outer edges as date, rules and actions. */
+.event-times, .contacts-times, .ticket-times, .menu-times {
+  --schedule-label: 19px;
+  --schedule-number: 28px;
+}
+.event-times p span, .contacts-times p span, .ticket-times p span, .menu-times p span {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.event-times p time, .contacts-times p time, .ticket-times p time, .menu-times p time {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+@media (max-width: 359px) {
+  .event-times, .contacts-times, .ticket-times, .menu-times {
+    --schedule-label: 17px;
+    --schedule-number: 26px;
+  }
+}
+@media (min-width: 760px) {
+  .contacts-times, .ticket-times {
+    --schedule-label: 21px;
+    --schedule-number: 30px;
+  }
+}
+@media (min-width: 1100px) {
+  .event-times {
+    --schedule-label: clamp(20px, 1.45vw, 23px);
+    --schedule-number: clamp(28px, 2vw, 32px);
+  }
+  .event-times p:first-child {
+    justify-content: flex-start;
+    padding: 0 12px 0 0;
+    gap: 8px;
+  }
+  .event-times p:last-child {
+    justify-content: flex-end;
+    padding: 0 0 0 12px;
+    gap: 8px;
+  }
+  .event-times p span, .event-times p time {
+    line-height: 1;
+  }
+}
