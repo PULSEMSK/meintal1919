@@ -29,9 +29,24 @@ function openDialog(dialog, trigger) {
   syncScrollLock();
 }
 const integrations = window.MEINTAL_INTEGRATIONS || {};
+const accreditationUrl = configuredHttpsUrl(integrations.accreditationUrl);
+const accreditationReady = integrations.accreditationReady === true && !!accreditationUrl;
+const accreditationAvailable = !!accreditationUrl && (accreditationReady || integrations.accreditationPreview === true);
+const accreditationStatus = document.querySelector('#accreditation-status');
+accreditationStatus.hidden = accreditationReady;
 function showInformation(section, trigger) {
+  const isAccreditation = section === 'accreditation';
+  const showTelegram = isAccreditation && accreditationAvailable;
   document.querySelector('#information-title').textContent = panelTitles[section] || 'MEIN TAL 1919';
-  document.querySelector('#information-description').textContent = section === 'accreditation' ? 'Приём заявок через Telegram пока не открыт.' : 'Продажа билетов пока не открыта.';
+  document.querySelector('#information-description').textContent = showTelegram
+    ? 'Аккредитация проходит в Telegram. Пожалуйста, включите VPN перед переходом к анкете.'
+    : isAccreditation ? 'Приём заявок через Telegram пока не открыт.' : 'Продажа билетов пока не открыта.';
+  const status = document.querySelector('#information-status');
+  status.hidden = !showTelegram || accreditationReady;
+  status.textContent = status.hidden ? '' : 'Пока в тестовом режиме. Приём реальных заявок закрыт.';
+  document.querySelector('#accreditation-actions').hidden = !showTelegram;
+  document.querySelector('#information-dismiss-form').hidden = showTelegram;
+  if (showTelegram) document.querySelector('#accreditation-vpn-confirm').href = accreditationUrl;
   openDialog(infoDialog, trigger);
 }
 menuToggle.addEventListener('click', () => openDialog(navDialog, menuToggle));
@@ -170,16 +185,10 @@ matchMedia('(min-width: 1100px)').addEventListener('change', event => {
   }
 });
 
-// Accreditation is independent of ticketing. Do not open an unfinished bot flow.
+// Always show the VPN notice before the Telegram hand-off.
+// Preview links reach the closed test bot, never advertise public enrollment.
 document.querySelectorAll('[data-information]').forEach(button => {
-  button.addEventListener('click', () => {
-    const url = configuredHttpsUrl(integrations.accreditationUrl);
-    if (button.dataset.information === 'accreditation' && integrations.accreditationReady === true && url) {
-      location.assign(url);
-      return;
-    }
-    showInformation(button.dataset.information, button);
-  });
+  button.addEventListener('click', () => showInformation(button.dataset.information, button));
 });
 
 // Native button activation, a short expand/collapse transition, accurate ARIA state.

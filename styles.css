@@ -1102,3 +1102,38 @@ dialog[open] { animation: dialog-arrive 420ms var(--motion-ease) both; }
     padding: 0 0 0 8px;
   }
 }
+
+/* 07.4 — accreditation hand-off, with the existing editorial palette. */
+.accreditation-status {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.3;
+  margin: 14px auto 0;
+  max-width: 480px;
+  opacity: .8;
+}
+.information-dialog .information-status {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-dark);
+  font-size: 17px;
+}
+.information-dialog .accreditation-actions { margin-top: 23px; }
+.information-dialog .accreditation-actions .dialog-button {
+  margin-top: 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+}
+.information-dialog .accreditation-telegram-note {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 16px;
+  opacity: .8;
+}
+.information-dialog [hidden], .accreditation [hidden] { display: none !important; }
+@media (max-width: 359px) {
+  .information-dialog { padding-inline: 20px; }
+  .information-dialog .accreditation-actions .dialog-button { font-size: 20px; }
+}

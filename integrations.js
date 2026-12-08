@@ -2,8 +2,9 @@
    No secrets or applicant data belong in this public static repository. */
 window.MEINTAL_INTEGRATIONS = Object.freeze({
   ticketUrl: null,
-  accreditationUrl: 'https://t.me/meintal_bot?start=accreditation',
-  accreditationReady: false
+  accreditationUrl: 'https://t.me/meintal_accreditation_bot?start=accreditation',
+  accreditationReady: false,
+  accreditationPreview: true
 });
 /* For a standard embedded ticket widget, load the vendor snippet and set
    window.MEINTAL_OPEN_TICKETS = function(trigger) { ... };
