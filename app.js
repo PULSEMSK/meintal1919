@@ -31,9 +31,7 @@ function openDialog(dialog, trigger) {
 const integrations = window.MEINTAL_INTEGRATIONS || {};
 const accreditationUrl = configuredHttpsUrl(integrations.accreditationUrl);
 const accreditationReady = integrations.accreditationReady === true && !!accreditationUrl;
-const accreditationAvailable = !!accreditationUrl && (accreditationReady || integrations.accreditationPreview === true);
-const accreditationStatus = document.querySelector('#accreditation-status');
-accreditationStatus.hidden = accreditationReady;
+const accreditationAvailable = accreditationReady;
 function showInformation(section, trigger) {
   const isAccreditation = section === 'accreditation';
   const showTelegram = isAccreditation && accreditationAvailable;
@@ -41,9 +39,6 @@ function showInformation(section, trigger) {
   document.querySelector('#information-description').textContent = showTelegram
     ? 'Аккредитация проходит в Telegram. Пожалуйста, включите VPN перед переходом к анкете.'
     : isAccreditation ? 'Приём заявок через Telegram пока не открыт.' : 'Продажа билетов пока не открыта.';
-  const status = document.querySelector('#information-status');
-  status.hidden = !showTelegram || accreditationReady;
-  status.textContent = status.hidden ? '' : 'Пока в тестовом режиме. Приём реальных заявок закрыт.';
   document.querySelector('#accreditation-actions').hidden = !showTelegram;
   document.querySelector('#information-dismiss-form').hidden = showTelegram;
   if (showTelegram) document.querySelector('#accreditation-vpn-confirm').href = accreditationUrl;
@@ -186,7 +181,7 @@ matchMedia('(min-width: 1100px)').addEventListener('change', event => {
 });
 
 // Always show the VPN notice before the Telegram hand-off.
-// Preview links reach the closed test bot, never advertise public enrollment.
+// The confirmation button links to the public accreditation flow.
 document.querySelectorAll('[data-information]').forEach(button => {
   button.addEventListener('click', () => showInformation(button.dataset.information, button));
 });
