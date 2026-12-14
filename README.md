@@ -21,6 +21,8 @@ index.html (content), styles.css (design), integrations.js (external services co
 No changes to licensed font assets, CNAME or approved campaign imagery are needed when connecting the operator.
 
 ## Link previews and SEO
+robots.txt and sitemap.xml are in the root; update `lastmod` in sitemap.xml when content changes. Title/description target searches for the designer and the show (Сюзанна Барс, Maison Suzanna Bars, Mein Tal 1919). JSON-LD: Event (four ticket offers, performer, organizer) and FAQPage built from the visible FAQ; keep them identical to the page text. 404.html is a branded noindex page.
+Verification codes for Yandex Webmaster / Google Search Console go into index.html as `<meta name="yandex-verification">` and `<meta name="google-site-verification">`.
 assets/og-image.jpg (1200x630) is the preview for Telegram, VK, WhatsApp and search. Event JSON-LD in index.html must be updated if date, venue or prices change. apple-touch-icon.png is generated from favicon.svg.
 
 ## Design review 08 — rollback
