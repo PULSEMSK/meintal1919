@@ -5,7 +5,7 @@ window.MEINTAL_INTEGRATIONS = Object.freeze({
   accreditationUrl: 'https://t.me/meintal_accreditation_bot?start=accreditation',
   accreditationReady: true,
   // Yandex Metrica counter number (digits only), e.g. 12345678. null = Metrica off.
-  metrikaId: null
+  metrikaId: 115070056
 });
 /* For a standard embedded ticket widget, load the vendor snippet and set
    window.MEINTAL_OPEN_TICKETS = function(trigger) { ... };
