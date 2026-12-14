@@ -29,6 +29,7 @@
   var utm = Object.freeze(readUtm());
   window.MEINTAL_UTM = utm;
   // Adds the visit's UTM tags to an external checkout URL without overwriting its own.
+  // The promo code is never written into link hrefs: Metrica's trackLinks would report it.
   window.MEINTAL_WITH_UTM = function (href) {
     try {
       var url = new URL(href, location.href);
@@ -38,6 +39,33 @@
       return url.href;
     } catch (_) { return href; }
   };
+
+  /* ---------- Promo code of a private link (e.g. BARS PASS mailing) ---------- */
+  // The code exists only in the link a guest received (?promocode=...); it is never
+  // stored in this repository. It is kept for the browser session (sessionStorage),
+  // handed to the Ticketscloud widget, which validates it and computes the discount,
+  // and removed from the address bar so it is not copied on or sent to Metrica as page URL.
+  var PROMO_KEY = 'meintal-promocode';
+  function readPromocode() {
+    var params = new URLSearchParams(location.search);
+    var fromUrl = (params.get('promocode') || '').trim();
+    if (params.has('promocode')) {
+      params.delete('promocode');
+      try {
+        var query = params.toString();
+        history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash);
+      } catch (_) {}
+    }
+    // Same alphabet Ticketscloud allows for codes: letters and digits, at least 3.
+    if (/^[0-9A-Za-zА-Яа-яЁё]{3,40}$/.test(fromUrl)) {
+      try { sessionStorage.setItem(PROMO_KEY, fromUrl); } catch (_) {}
+      return fromUrl;
+    }
+    var stored = '';
+    try { stored = sessionStorage.getItem(PROMO_KEY) || ''; } catch (_) {}
+    return stored;
+  }
+  window.MEINTAL_PROMOCODE = readPromocode();
 
   /* ---------- Yandex Metrica ---------- */
   if (counterId) {

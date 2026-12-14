@@ -101,14 +101,20 @@ function openTicketPurchase(trigger) {
   const goal = typeof window.MEINTAL_GOAL === 'function' ? window.MEINTAL_GOAL : (name, params, done) => { if (done) done(); };
   if (typeof window.MEINTAL_OPEN_TICKETS === 'function') {
     if (navDialog.open) { returnFocus = null; navDialog.close(); syncScrollLock(); }
-    goal('ticket_checkout', { button: trigger.id, via: 'widget' });
+    goal('ticket_checkout', { button: trigger.id, via: 'widget', private_price: Boolean(window.MEINTAL_PROMOCODE) });
     try { window.MEINTAL_OPEN_TICKETS(trigger, { utm: { ...(window.MEINTAL_UTM || {}) } }); } catch (error) {
       console.error('Ticket widget failed to open', error);
       if (url) location.assign(url); else showInformation('tickets', trigger);
     }
     return true;
   }
-  if (url) { goal('ticket_checkout', { button: trigger.id, via: 'link' }, () => location.assign(url)); return true; }
+  if (url) {
+    // The private-link promo code is added only at navigation time, never to a visible href.
+    const target = new URL(url);
+    if (window.MEINTAL_PROMOCODE && !target.searchParams.has('promocode')) target.searchParams.set('promocode', window.MEINTAL_PROMOCODE);
+    goal('ticket_checkout', { button: trigger.id, via: 'link', private_price: Boolean(window.MEINTAL_PROMOCODE) }, () => location.assign(target.href));
+    return true;
+  }
   return false;
 }
 // With a checkout URL every purchase link is a real link (new tab, copy link) carrying the UTM tags.
