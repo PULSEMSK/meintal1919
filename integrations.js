@@ -5,7 +5,13 @@ window.MEINTAL_INTEGRATIONS = Object.freeze({
   accreditationUrl: 'https://t.me/meintal_accreditation_bot?start=accreditation',
   accreditationReady: true,
   // Yandex Metrica counter number (digits only), e.g. 12345678. null = Metrica off.
-  metrikaId: 115070056
+  metrikaId: 115070056,
+  // Ticketscloud widget (public button code from the organizer account; not a secret).
+  // null = widget off. Wiring and the payment goal live in ticketscloud.js.
+  ticketscloud: {
+    event: '6b1fba4606cdd2a688a479a1',
+    token: 'eyJhbGciOiJIUzI1NiIsImlzcyI6InRpY2tldHNjbG91ZC5ydSIsInR5cCI6IkpXVCJ9.eyJwIjoiNmIwZmY3YWExNjY2MmM0YTBhNDQzZDBjIn0.G4YkBvNfScftKOSQKTagCyULdVikiIFTz5wkKEmvZjc'
+  }
 });
 /* For a standard embedded ticket widget, load the vendor snippet and set
    window.MEINTAL_OPEN_TICKETS = function(trigger) { ... };
