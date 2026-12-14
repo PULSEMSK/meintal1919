@@ -1,0 +1,106 @@
+/* MEIN TAL 1919 · Maison Suzanna Bars
+   Ticketscloud presentation-only theme · 1.0
+   Based on the actual desktop/mobile widget stylesheet tpvrxa.
+   No changes to seating, category colors, availability, quantities,
+   payment-provider branding, legal notices, or checkout logic.
+   Install via event appearance > Widget > CSS URL. */
+:root {
+  --mt-ivory: #f2e6d9;
+  --mt-paper: #fbf7f2;
+  --mt-wine: #7d1a17;
+  --mt-wine-hover: #641411;
+  --mt-ink: #242424;
+  --mt-muted: #655b51;
+  --mt-line: #c9b9a7;
+  --mt-focus: #7d1a17;
+}
+/* Surfaces: do not target canvas, SVG, seats or hall geometry. */
+html, body { background-color: var(--mt-paper) !important; }
+#loader .loader-wrap { background-color: var(--mt-paper) !important; }
+#loader .loader-spin {
+  border-top-color: rgba(125, 26, 23, .18);
+  border-right-color: rgba(125, 26, 23, .18);
+  border-bottom-color: rgba(125, 26, 23, .18);
+  border-left-color: var(--mt-wine);
+}
+body .e-popup,
+body .e-popup__body { background-color: var(--mt-paper) !important; }
+body .header__container,
+body .header-mobile__container,
+body .e-popup__sidebar {
+  background-color: var(--mt-ivory) !important;
+  color: var(--mt-ink);
+}
+body .header__container {
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--mt-line);
+}
+body .header-mobile__container {
+  box-shadow: inset 0 -1px 0 var(--mt-line);
+}
+body .e-popup__stage-header { border-bottom-color: var(--mt-line); }
+/* Typography: keep vendor control fonts and metrics for legibility.
+   Use a local system serif for the editorial title only. */
+body .header__event-title,
+body .header-mobile__event-title,
+body .event-description__title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  color: var(--mt-wine) !important;
+  letter-spacing: -.015em;
+}
+body .header__event-description,
+body .header-mobile__event-description { color: var(--mt-muted) !important; }
+body .ticket__title,
+body .ticket-type__title,
+body .ticket-type__label,
+body .order-total__amount { color: var(--mt-ink) !important; }
+body .ticket__title { font-weight: 600; }
+body .ticket__text:not(.active),
+body .order-total__extra-info:not(.active) { color: var(--mt-muted) !important; }
+body .ticket__item-row > td,
+body .ticket__item { border-color: var(--mt-line); }
+/* Primary actions, preserving disabled, sold-out and busy states. */
+body .btn_green:not(.btn_disabled):not([disabled]):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]),
+body .btn_new:not(.btn_new_sold-out):not(.btn_disabled):not([disabled]):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]),
+body .selection-box__save-btn:not([disabled]):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
+  background: var(--mt-wine) !important;
+  color: var(--mt-paper) !important;
+  box-shadow: none !important;
+  border-radius: 2px;
+}
+body .btn_green:not(.btn_disabled):not([disabled]):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover,
+body .btn_new:not(.btn_new_sold-out):not(.btn_disabled):not([disabled]):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover,
+body .selection-box__save-btn:not([disabled]):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover {
+  background: var(--mt-wine-hover) !important;
+}
+body .form__input:not(.form__input_error):not([aria-invalid="true"]):not([disabled]):not(:disabled) {
+  background-color: #fffdf9;
+  border-color: var(--mt-line);
+  border-radius: 2px;
+}
+body .form__input:not(.form__input_error):not([aria-invalid="true"])::placeholder {
+  color: var(--mt-muted);
+}
+body .e-popup button:focus-visible,
+body .e-popup a:focus-visible,
+body .e-popup input:focus-visible,
+body .e-popup select:focus-visible,
+body .e-popup textarea:focus-visible {
+  outline: 2px solid var(--mt-focus) !important;
+  outline-offset: 3px;
+}
+/* Keep all support contacts, payment logos and legal information visible. */
+body .e-popup__footer {
+  background: var(--mt-ink) !important;
+  color: var(--mt-ivory) !important;
+  --mt-focus: #f2e6d9;
+}
+body .e-popup__footer .footer__title,
+body .e-popup__footer .footer__text {
+  color: var(--mt-ivory) !important;
+}
+body .e-popup__footer .footer__menu-link {
+  color: inherit;
+}
+/* Mobile layout remains entirely vendor-controlled. */
