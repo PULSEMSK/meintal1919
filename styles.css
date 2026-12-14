@@ -1190,6 +1190,14 @@ dialog[open] { animation: dialog-arrive 420ms var(--motion-ease) both; }
    space remained as an empty band on mobile/tablet. Centred tablet CTAs.
    (rules follow)
    08.5 :: end of header */
+@media (max-width: 999px) {
+  .venue-chapter .venue-information { padding-bottom: clamp(36px, 8vw, 56px); }
+  .visit-information { padding-top: 0; }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  #about-buy-ticket { justify-self: center; }
+  .contacts-buy { display: flex; margin-inline: auto; }
+}
 
 /* --------------------------------------------------------------------------
    end of 08
