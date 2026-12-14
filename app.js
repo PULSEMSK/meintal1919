@@ -39,6 +39,7 @@ function showInformation(section, trigger) {
   document.querySelector('#information-description').textContent = showTelegram
     ? 'Аккредитация проходит в Telegram. Пожалуйста, включите VPN перед переходом к анкете.'
     : isAccreditation ? 'Приём заявок через Telegram пока не открыт.' : 'Продажа билетов пока не открыта.';
+  document.querySelector('#information-contact').hidden = isAccreditation;
   document.querySelector('#accreditation-actions').hidden = !showTelegram;
   document.querySelector('#information-dismiss-form').hidden = showTelegram;
   if (showTelegram) document.querySelector('#accreditation-vpn-confirm').href = accreditationUrl;
@@ -108,6 +109,9 @@ function openTicketPurchase(trigger) {
   if (trigger.tagName === 'BUTTON') { showInformation('tickets', trigger); return true; }
   return false;
 }
+// State the sales status next to the final button before the visitor has to click it.
+const ticketsConfigured = typeof window.MEINTAL_OPEN_TICKETS === 'function' || !!configuredHttpsUrl(integrations.ticketUrl);
+document.querySelector('#ticket-sales-notice').hidden = ticketsConfigured;
 document.querySelectorAll('[data-buy-ticket]').forEach(trigger => {
   trigger.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;

@@ -1147,6 +1147,10 @@ dialog[open] { animation: dialog-arrive 420ms var(--motion-ease) both; }
    organizer contact in the tickets dialog.
    (rules follow)
    08.3 :: end of header */
+.ticket-sales-notice { opacity: .86; letter-spacing: .02em; }
+.ticket-sales-notice[hidden] { display: none; }
+.information-dialog .information-contact { margin-top: 12px; font-size: 18px; overflow-wrap: anywhere; }
+.information-dialog #information-dismiss { width: 100%; }
 
 /* --------------------------------------------------------------------------
    section separator
