@@ -8,15 +8,15 @@ Four public ticket categories: STANDARD 7 000 RUB; SEATED 14 000 RUB; FRONT ROW 
 
 ## Integration
 - All nine purchase CTAs use data-buy-ticket and the shared openTicketPurchase adapter in app.js.
-- integrations.js is the configuration boundary. To connect an operator use its standard checkout URL (ticketUrl) or install its standard widget and expose window.MEINTAL_OPEN_TICKETS(trigger) before app.js. Do not invent a callback API; use the supplied vendor documentation.
-- Until the operator is ready, intermediate links scroll to the purchase section and the final button truthfully reports sales are not open.
+- integrations.js is the configuration boundary. The ticket operator is Ticketscloud: `ticketscloud.event` / `ticketscloud.token` hold the public button code from the organizer account. ticketscloud.js puts one hidden `data-tc-event` trigger on the page and exposes window.MEINTAL_OPEN_TICKETS, so every purchase CTA opens the vendor popup (tcwidget.js, loaded from ticketscloud.com before app.js). If tcwidget.js does not load, the direct widget page https://ticketscloud.com/v1/widgets/common?event=…&token=… opens instead.
+- To switch the widget off set `ticketscloud: null`; then the site falls back to ticketUrl or to the "sales not open" state.
 - Accreditation uses the Telegram bot deep link in integrations.js (accreditationUrl, accreditationReady: true since 07.5). Set accreditationReady to false to show "приём заявок пока не открыт" instead. Do not collect applicant data in this public repo or browser storage.
 - While no ticket operator is configured, the final ticket section shows "Онлайн-продажа билетов пока не открыта"; the notice disappears automatically once ticketUrl or MEINTAL_OPEN_TICKETS is set.
 - No post-payment redirect is required; offers for ticket holders are handled outside the main checkout.
 - Refund instructions are operator-neutral; organizer refund email is listed in FAQ.
 
 ## Files
-index.html (content), styles.css (design), integrations.js (external services configuration), analytics.js (Yandex Metrica goals, UTM pass-through), app.js (navigation, dialogs, motion, actions and FAQ). Run locally using python3 -m http.server 4173.
+index.html (content), styles.css (design), integrations.js (external services configuration), analytics.js (Yandex Metrica goals, UTM pass-through), ticketscloud.js (ticket widget and the payment goal), ticketscloud.css (widget theme, set as CSS URL in the event's widget settings), app.js (navigation, dialogs, motion, actions and FAQ). Run locally using python3 -m http.server 4173.
 
 No changes to licensed font assets, CNAME or approved campaign imagery are needed when connecting the operator.
 
@@ -49,7 +49,8 @@ Goals: in Metrica, Goals → Add goal → type "JavaScript event", identifier ex
 | Identifier | When it fires |
 |---|---|
 | `ticket_click` | Any "Купить билет" button (param `button` = button id) |
-| `ticket_checkout` | Checkout actually opened: operator widget or checkout link (main conversion) |
+| `ticket_checkout` | Ticketscloud widget opened (param `via`: widget, or link without the widget) |
+| `ticket_paid` | Order paid: the buyer is back on the site with `tc_order_success` after payment (params `order`, `event`); once per order |
 | `ticket_sales_closed` | Final button pressed while sales are not open |
 | `view_ticket_categories` | Ticket price list scrolled into view |
 | `view_ticket_purchase` | Final ticket section scrolled into view |
@@ -61,7 +62,7 @@ Goals: in Metrica, Goals → Add goal → type "JavaScript event", identifier ex
 | `faq_open` | FAQ question opened (param `question`) |
 | `menu_open` | Mobile menu opened |
 
-Purchases themselves are counted on the ticket operator's side (its own Metrica/e-commerce integration).
+Ticketscloud sends no payment event to the page; after payment it returns the buyer to this page with `?tcordersuccess=1&tc_order_success=<order id>&tc_event=<event id>` and shows its success screen. ticketscloud.js turns that return into `ticket_paid`. The widget iframe itself reports only to Ticketscloud's own Metrica counter, not to ours.
 
 ## UTM pass-through
 analytics.js keeps utm_source, utm_medium, utm_campaign, utm_content, utm_term and yclid of the visit for the browser session (sessionStorage; tags in the current URL win). With `ticketUrl` they are appended to the checkout link (existing parameters of the link are not overwritten) and all purchase links become real links. With a widget, `MEINTAL_OPEN_TICKETS(trigger, { utm })` receives them; they are also in `window.MEINTAL_UTM`.
