@@ -10,16 +10,50 @@
   <meta property="og:description" content="24 марта 2027 · Сбор 19:00 · Показ 20:00 · RODINA MOSKVA · BLACK TIE">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://meintal1919.ru/">
+  <meta property="og:site_name" content="Maison Suzanna Bars">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://meintal1919.ru/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MEIN TAL 1919. Показ Maison Suzanna Bars, 24 марта 2027, RODINA MOSKVA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MEIN TAL 1919 — Maison Suzanna Bars">
+  <meta name="twitter:description" content="24 марта 2027 · Сбор 19:00 · Показ 20:00 · RODINA MOSKVA · BLACK TIE">
+  <meta name="twitter:image" content="https://meintal1919.ru/assets/og-image.jpg">
   <link rel="canonical" href="https://meintal1919.ru/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "MEIN TAL 1919. Показ Maison Suzanna Bars",
+    "description": "Показ новой концептуальной коллекции Maison Suzanna Bars «Mein Tal 1919». Сбор гостей в 19:00, начало показа в 20:00. Дресс-код BLACK TIE.",
+    "startDate": "2027-03-24T20:00:00+03:00",
+    "doorTime": "2027-03-24T19:00:00+03:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "inLanguage": "ru",
+    "image": ["https://meintal1919.ru/assets/og-image.jpg"],
+    "url": "https://meintal1919.ru/",
+    "location": {
+      "@type": "Place",
+      "name": "RODINA MOSKVA",
+      "address": { "@type": "PostalAddress", "streetAddress": "Мясницкая улица, 13с1", "addressLocality": "Москва", "addressCountry": "RU" }
+    },
+    "organizer": { "@type": "Organization", "name": "Maison Suzanna Bars", "url": "https://meintal1919.ru/" },
+    "offers": { "@type": "AggregateOffer", "priceCurrency": "RUB", "lowPrice": "7000", "highPrice": "45000", "offerCount": "4", "url": "https://meintal1919.ru/#tickets" }
+  }
+  </script>
   <link rel="preload" href="assets/cormorant-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/forest-hero.webp" as="image" fetchpriority="high" media="(min-width: 1100px)">
   <link rel="preload" href="assets/forest-mobile.webp" as="image" fetchpriority="high" media="(max-width: 1099px)">
-  <link rel="stylesheet" href="styles.css?v=07.4">
+  <link rel="stylesheet" href="styles.css?v=08.1">
   <link rel="stylesheet" href="assets/display-font.css?v=05.1">
-  <script src="integrations.js?v=07.5" defer></script>
-  <script src="app.js?v=07.5" defer></script>
+  <script src="integrations.js?v=08.2" defer></script>
+  <script src="analytics.js?v=08.1" defer></script>
+  <script src="app.js?v=08.1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#event-details">К информации о показе</a>
@@ -130,6 +164,7 @@
             <span class="ticket-rule" aria-hidden="true"></span>
           </div>
           <button id="ticket-purchase-button" class="button button-ivory final-buy" type="button" aria-haspopup="dialog" aria-controls="information-dialog" data-buy-ticket>Купить билет</button>
+          <p id="ticket-sales-notice" class="ticket-sales-notice" hidden>Онлайн-продажа билетов пока не открыта</p>
         </div>
       </div>
     </section>
@@ -171,7 +206,10 @@
         <a id="footer-venue-link" class="button venue-site-button venue-site-button--footer" href="https://rodinamoskva.com/" target="_blank" rel="noopener noreferrer"><span>Сайт площадки</span><svg class="venue-site-arrow" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M8 5h11v11" stroke-linecap="square" stroke-linejoin="miter"/></svg><span class="sr-only"> (откроется в новой вкладке)</span></a>
         <a id="back-to-top" class="back-to-top" href="#show" data-section-link>Наверх <span aria-hidden="true">↑</span></a>
       </div>
-      <div class="motion-preferences section-inner"><button id="motion-toggle" type="button" aria-pressed="false" hidden>Анимация: вкл</button></div>
+      <div class="footer-meta section-inner">
+        <p id="footer-contact" class="footer-contact"><span class="footer-contact-label">Связь с организатором</span><a id="footer-email" class="footer-email" href="mailto:job.suzannabars@gmail.com">job.suzannabars@gmail.com</a></p>
+        <div class="motion-preferences"><button id="motion-toggle" type="button" aria-pressed="false" hidden>Анимация: вкл</button></div>
+      </div>
       <div class="section-inner footer-action"><a id="footer-buy-ticket" class="button button-wine footer-buy-ticket" href="#ticket-purchase" data-section-link data-buy-ticket>Купить билет</a></div>
     </footer>
     </div>
