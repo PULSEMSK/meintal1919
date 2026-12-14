@@ -94,23 +94,32 @@ function animateTo(target, done = () => {}) {
 function configuredHttpsUrl(value) {
   try { const u = new URL(value); return u.protocol === 'https:' ? u.href : null; } catch (_) { return null; }
 }
+// UTM tags of the visit travel to the checkout (analytics.js; identity if it is removed).
+const withUtm = url => (typeof window.MEINTAL_WITH_UTM === 'function' ? window.MEINTAL_WITH_UTM(url) : url);
 function openTicketPurchase(trigger) {
-  const url = configuredHttpsUrl(integrations.ticketUrl);
+  const configuredUrl = configuredHttpsUrl(integrations.ticketUrl);
+  const url = configuredUrl && withUtm(configuredUrl);
+  const goal = typeof window.MEINTAL_GOAL === 'function' ? window.MEINTAL_GOAL : (name, params, done) => { if (done) done(); };
   if (typeof window.MEINTAL_OPEN_TICKETS === 'function') {
     if (navDialog.open) { returnFocus = null; navDialog.close(); syncScrollLock(); }
-    try { window.MEINTAL_OPEN_TICKETS(trigger); } catch (error) {
+    goal('ticket_checkout', { button: trigger.id, via: 'widget' });
+    try { window.MEINTAL_OPEN_TICKETS(trigger, { utm: { ...(window.MEINTAL_UTM || {}) } }); } catch (error) {
       console.error('Ticket widget failed to open', error);
       if (url) location.assign(url); else showInformation('tickets', trigger);
     }
     return true;
   }
-  if (url) { location.assign(url); return true; }
-  if (trigger.tagName === 'BUTTON') { showInformation('tickets', trigger); return true; }
+  if (url) { goal('ticket_checkout', { button: trigger.id, via: 'link' }, () => location.assign(url)); return true; }
+  if (trigger.tagName === 'BUTTON') { goal('ticket_sales_closed', { button: trigger.id }); showInformation('tickets', trigger); return true; }
   return false;
 }
 // State the sales status next to the final button before the visitor has to click it.
 const ticketsConfigured = typeof window.MEINTAL_OPEN_TICKETS === 'function' || !!configuredHttpsUrl(integrations.ticketUrl);
 document.querySelector('#ticket-sales-notice').hidden = ticketsConfigured;
+// With a checkout URL every purchase link is a real link (new tab, copy link) carrying the UTM tags.
+if (configuredHttpsUrl(integrations.ticketUrl)) {
+  document.querySelectorAll('a[data-buy-ticket]').forEach(link => { link.href = withUtm(configuredHttpsUrl(integrations.ticketUrl)); });
+}
 document.querySelectorAll('[data-buy-ticket]').forEach(trigger => {
   trigger.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
