@@ -1137,3 +1137,35 @@ dialog[open] { animation: dialog-arrive 420ms var(--motion-ease) both; }
   .information-dialog { padding-inline: 20px; }
   .information-dialog .accreditation-actions .dialog-button { font-size: 20px; }
 }
+
+/* ==========================================================================
+   08 — DESIGN REVIEW. Each section below belongs to one commit (08.3–08.5)
+   and can be reverted on its own; the section headers stay in place.
+   ========================================================================== */
+
+/* 08.3 — sales status beside the final button;
+   organizer contact in the tickets dialog.
+   (rules follow)
+   08.3 :: end of header */
+
+/* --------------------------------------------------------------------------
+   section separator
+   -------------------------------------------------------------------------- */
+
+/* 08.4 — Maison brand on the first mobile/tablet screen;
+   landscape phones keep the date on the first screen.
+   (rules follow)
+   08.4 :: end of header */
+
+/* --------------------------------------------------------------------------
+   section separator
+   -------------------------------------------------------------------------- */
+
+/* 08.5 — the venue landscape image was removed in 05.2, but its reserved
+   space remained as an empty band on mobile/tablet. Centred tablet CTAs.
+   (rules follow)
+   08.5 :: end of header */
+
+/* --------------------------------------------------------------------------
+   end of 08
+   -------------------------------------------------------------------------- */
