@@ -28,15 +28,14 @@
   }
   var utm = Object.freeze(readUtm());
   window.MEINTAL_UTM = utm;
-  // Adds the visit's UTM tags (and the private-link promo code, if any) to an external
-  // checkout URL without overwriting its own parameters.
+  // Adds the visit's UTM tags to an external checkout URL without overwriting its own.
+  // The promo code is never written into link hrefs: Metrica's trackLinks would report it.
   window.MEINTAL_WITH_UTM = function (href) {
     try {
       var url = new URL(href, location.href);
       Object.keys(utm).forEach(function (key) {
         if (!url.searchParams.has(key)) url.searchParams.set(key, utm[key]);
       });
-      if (window.MEINTAL_PROMOCODE && !url.searchParams.has('promocode')) url.searchParams.set('promocode', window.MEINTAL_PROMOCODE);
       return url.href;
     } catch (_) { return href; }
   };

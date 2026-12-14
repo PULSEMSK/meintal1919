@@ -108,7 +108,13 @@ function openTicketPurchase(trigger) {
     }
     return true;
   }
-  if (url) { goal('ticket_checkout', { button: trigger.id, via: 'link', private_price: Boolean(window.MEINTAL_PROMOCODE) }, () => location.assign(url)); return true; }
+  if (url) {
+    // The private-link promo code is added only at navigation time, never to a visible href.
+    const target = new URL(url);
+    if (window.MEINTAL_PROMOCODE && !target.searchParams.has('promocode')) target.searchParams.set('promocode', window.MEINTAL_PROMOCODE);
+    goal('ticket_checkout', { button: trigger.id, via: 'link', private_price: Boolean(window.MEINTAL_PROMOCODE) }, () => location.assign(target.href));
+    return true;
+  }
   return false;
 }
 // With a checkout URL every purchase link is a real link (new tab, copy link) carrying the UTM tags.
