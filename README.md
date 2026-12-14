@@ -4,7 +4,7 @@ Maison Suzanna Bars — https://meintal1919.ru/
 Static responsive landing page for the 24 March 2027 fashion show. GitHub Pages serves main/root.
 
 ## Content
-Four public ticket categories: STANDARD 7 000 RUB; SEATED 14 000 RUB; FRONT ROW 25 000 RUB; VIP FRONT ROW 45 000 RUB. AFTERPARTY is a separate offer for existing ticket holders, not a public ticket category. The landing page does not manage seat inventory or collect payments.
+Four public ticket categories: STANDARD 7 000 RUB; SEATED 14 000 RUB; FRONT ROW 25 000 RUB; VIP FRONT ROW 45 000 RUB. AFTERPARTY is included in every ticket. VIP package is +20 000 RUB: in the widget it is the VIP UPGRADE tariff offered next to "Стандартный" for the chosen zone or seat (27 000 / 34 000 / 45 000 RUB); VIP FRONT ROW already includes it. The landing page does not manage seat inventory or collect payments.
 
 ## Integration
 - All nine purchase CTAs use data-buy-ticket and the shared openTicketPurchase adapter in app.js.
