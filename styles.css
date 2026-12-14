@@ -1149,7 +1149,6 @@ dialog[open] { animation: dialog-arrive 420ms var(--motion-ease) both; }
    08.3 :: end of header */
 .ticket-sales-notice { opacity: .86; letter-spacing: .02em; }
 .ticket-sales-notice[hidden] { display: none; }
-.information-dialog .information-contact { margin-top: 12px; font-size: 18px; overflow-wrap: anywhere; }
 .information-dialog #information-dismiss { width: 100%; }
 
 /* --------------------------------------------------------------------------
@@ -1201,4 +1200,26 @@ dialog[open] { animation: dialog-arrive 420ms var(--motion-ease) both; }
 
 /* --------------------------------------------------------------------------
    end of 08
+   -------------------------------------------------------------------------- */
+
+/* 08.7 — organizer email in the footer, on the same line as the motion toggle.
+   (rules follow)
+   08.7 :: end of header */
+.footer-meta { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-block: 18px 10px; border-top: 1px solid var(--line-dark); text-align: center; }
+.footer-contact { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.footer-contact-label { font-size: 14px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; opacity: .72; }
+.footer-email { display: inline-flex; align-items: center; min-height: 44px; color: var(--wine); font-size: 21px; font-weight: 600; letter-spacing: .01em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgb(125 26 23 / 40%); transition: text-decoration-color .2s ease; overflow-wrap: anywhere; }
+.footer-email:hover { text-decoration-color: currentColor; }
+.footer-email:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+.footer-meta .motion-preferences { padding: 0; }
+@media (min-width: 600px) {
+  .footer-meta { flex-direction: row; justify-content: space-between; padding-block: 14px 12px; }
+  .footer-contact { flex-direction: row; align-items: baseline; gap: 14px; }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .venue-chapter .venue-site-button--footer { white-space: nowrap; font-size: 15px; letter-spacing: .02em; padding-inline: 8px; }
+}
+
+/* --------------------------------------------------------------------------
+   end of 08.7
    -------------------------------------------------------------------------- */

@@ -39,7 +39,6 @@ function showInformation(section, trigger) {
   document.querySelector('#information-description').textContent = showTelegram
     ? 'Аккредитация проходит в Telegram. Пожалуйста, включите VPN перед переходом к анкете.'
     : isAccreditation ? 'Приём заявок через Telegram пока не открыт.' : 'Продажа билетов пока не открыта.';
-  document.querySelector('#information-contact').hidden = isAccreditation;
   document.querySelector('#accreditation-actions').hidden = !showTelegram;
   document.querySelector('#information-dismiss-form').hidden = showTelegram;
   if (showTelegram) document.querySelector('#accreditation-vpn-confirm').href = accreditationUrl;
