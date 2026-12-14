@@ -9,9 +9,9 @@ Four public ticket categories: STANDARD 7 000 RUB; SEATED 14 000 RUB; FRONT ROW 
 ## Integration
 - All nine purchase CTAs use data-buy-ticket and the shared openTicketPurchase adapter in app.js.
 - integrations.js is the configuration boundary. The ticket operator is Ticketscloud: `ticketscloud.event` / `ticketscloud.token` hold the public button code from the organizer account. ticketscloud.js puts one hidden `data-tc-event` trigger on the page and exposes window.MEINTAL_OPEN_TICKETS, so every purchase CTA opens the vendor popup (tcwidget.js, loaded from ticketscloud.com before app.js). If tcwidget.js does not load, the direct widget page https://ticketscloud.com/v1/widgets/common?event=…&token=… opens instead.
-- To switch the widget off set `ticketscloud: null`; then the site falls back to ticketUrl or to the "sales not open" state.
+- To switch the popup off set `ticketscloud: null`; the buttons then lead to ticketUrl.
 - Accreditation uses the Telegram bot deep link in integrations.js (accreditationUrl, accreditationReady: true since 07.5). Set accreditationReady to false to show "приём заявок пока не открыт" instead. Do not collect applicant data in this public repo or browser storage.
-- While no ticket operator is configured, the final ticket section shows "Онлайн-продажа билетов пока не открыта"; the notice disappears automatically once ticketUrl or MEINTAL_OPEN_TICKETS is set.
+- Ticket sales are open (Ticketscloud, since 09). The "sales not open" notice and the ticket_sales_closed state were removed in 09.3; ticketUrl is the direct widget page.
 - No post-payment redirect is required; offers for ticket holders are handled outside the main checkout.
 - Refund instructions are operator-neutral; organizer refund email is listed in FAQ.
 
@@ -51,7 +51,6 @@ Goals: in Metrica, Goals → Add goal → type "JavaScript event", identifier ex
 | `ticket_click` | Any "Купить билет" button (param `button` = button id) |
 | `ticket_checkout` | Ticketscloud widget opened (param `via`: widget, or link without the widget) |
 | `ticket_paid` | Order paid: the buyer is back on the site with `tc_order_success` after payment (params `order`, `event`); once per order |
-| `ticket_sales_closed` | Final button pressed while sales are not open |
 | `view_ticket_categories` | Ticket price list scrolled into view |
 | `view_ticket_purchase` | Final ticket section scrolled into view |
 | `accreditation_click` | Any "Аккредитация" button or menu item |

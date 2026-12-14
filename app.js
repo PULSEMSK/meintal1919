@@ -38,7 +38,7 @@ function showInformation(section, trigger) {
   document.querySelector('#information-title').textContent = panelTitles[section] || 'MEIN TAL 1919';
   document.querySelector('#information-description').textContent = showTelegram
     ? 'Аккредитация проходит в Telegram. Пожалуйста, включите VPN перед переходом к анкете.'
-    : isAccreditation ? 'Приём заявок через Telegram пока не открыт.' : 'Продажа билетов пока не открыта.';
+    : isAccreditation ? 'Приём заявок через Telegram пока не открыт.' : 'Не удалось открыть покупку билета. Обновите страницу и попробуйте ещё раз.';
   document.querySelector('#accreditation-actions').hidden = !showTelegram;
   document.querySelector('#information-dismiss-form').hidden = showTelegram;
   if (showTelegram) document.querySelector('#accreditation-vpn-confirm').href = accreditationUrl;
@@ -89,8 +89,7 @@ function animateTo(target, done = () => {}) {
   }
   scrollFrame = requestAnimationFrame(frame);
 }
-// All purchase buttons share one adapter. While sales are closed, anchor CTAs
-// lead to the main ticket chapter and its final button gives an honest status.
+// All purchase buttons share one adapter: the Ticketscloud popup, or the direct widget page.
 function configuredHttpsUrl(value) {
   try { const u = new URL(value); return u.protocol === 'https:' ? u.href : null; } catch (_) { return null; }
 }
@@ -110,12 +109,8 @@ function openTicketPurchase(trigger) {
     return true;
   }
   if (url) { goal('ticket_checkout', { button: trigger.id, via: 'link' }, () => location.assign(url)); return true; }
-  if (trigger.tagName === 'BUTTON') { goal('ticket_sales_closed', { button: trigger.id }); showInformation('tickets', trigger); return true; }
   return false;
 }
-// State the sales status next to the final button before the visitor has to click it.
-const ticketsConfigured = typeof window.MEINTAL_OPEN_TICKETS === 'function' || !!configuredHttpsUrl(integrations.ticketUrl);
-document.querySelector('#ticket-sales-notice').hidden = ticketsConfigured;
 // With a checkout URL every purchase link is a real link (new tab, copy link) carrying the UTM tags.
 if (configuredHttpsUrl(integrations.ticketUrl)) {
   document.querySelectorAll('a[data-buy-ticket]').forEach(link => { link.href = withUtm(configuredHttpsUrl(integrations.ticketUrl)); });

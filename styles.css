@@ -254,7 +254,6 @@ dialog::backdrop { background: rgb(36 36 36 / 82%); }
 .ticket-times time, .contacts-times time { font-variant-numeric: lining-nums tabular-nums; }
 .ticket-venue { font-size: 24px; font-weight: 600; line-height: 1.15; margin-top: 4px; }
 .final-buy { width: calc(100% - 46px); margin-top: 14px; }
-.ticket-sales-notice { margin-top: 14px; font-size: 19px; line-height: 1.15; }
 .contacts { padding-top: 36px; }
 .contacts-inner { display: grid; }
 .venue-information { position: relative; text-align: center; padding-bottom: 150px; isolation: isolate; }
@@ -315,7 +314,6 @@ dialog::backdrop { background: rgb(36 36 36 / 82%); }
   .ticket-date { font-size: 48px; }
   .ticket-times { font-size: 26px; gap: 24px; }
   .ticket-venue { font-size: 29px; }
-  .ticket-sales-notice { font-size: 22px; }
   .contacts { padding-top: 45px; }
   .venue-information { padding-bottom: 210px; }
   .venue-landscape { height: 280px; width: calc(100% + 80px); left: -40px; }
@@ -569,7 +567,6 @@ html.motion-off *, html.motion-off *::before, html.motion-off *::after { animati
 .hero-actions .text-link { min-height: var(--cta-height); width: 100%; font-size: 16px; letter-spacing: .025em; text-underline-offset: 5px; }
 .chapter-buy { width: min(100%, 285px); align-self: start; justify-self: start; }
 .final-buy { width: 100%; margin-top: 12px; }
-.ticket-sales-notice { margin-top: 12px; font-size: 17px; }
 .footer-action { display: block; padding-bottom: max(24px,env(safe-area-inset-bottom)); }
 .footer-buy-ticket { width: 100%; padding: 12px 18px; }
 /* Full-bleed atmosphere is attached to its section, not the interior column.
@@ -636,7 +633,6 @@ html.motion-off *, html.motion-off *::before, html.motion-off *::after { animati
   .quote-opening { font-size: clamp(30px,2.45vw,38px); }
   #about-buy-ticket { grid-column: 1; grid-row: 2; }
   .final-buy { width: 100%; }
-  .ticket-sales-notice { font-size: 19px; }
   .contacts-buy { margin-top: var(--copy-gap); }
 }
 @media (min-width: 1100px) {
@@ -1147,8 +1143,6 @@ dialog[open] { animation: dialog-arrive 420ms var(--motion-ease) both; }
    organizer contact in the tickets dialog.
    (rules follow)
    08.3 :: end of header */
-.ticket-sales-notice { opacity: .86; letter-spacing: .02em; }
-.ticket-sales-notice[hidden] { display: none; }
 .information-dialog #information-dismiss { width: 100%; }
 
 /* --------------------------------------------------------------------------
