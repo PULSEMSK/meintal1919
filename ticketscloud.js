@@ -13,6 +13,20 @@
   'use strict';
   var config = (window.MEINTAL_INTEGRATIONS || {}).ticketscloud;
   if (!config || !config.event || !config.token) return;
+  var goal = typeof window.MEINTAL_GOAL === 'function' ? window.MEINTAL_GOAL : function () {};
+
+  /* ---------- Paid order → goal ticket_paid, once per order ---------- */
+  var params = new URLSearchParams(location.search);
+  var orderId = params.get('tc_order_success');
+  if (orderId && /^[\w-]{1,64}$/.test(orderId)) {
+    var key = 'meintal-paid-' + orderId;
+    var counted = false;
+    try { counted = localStorage.getItem(key) === '1'; } catch (_) {}
+    if (!counted) {
+      goal('ticket_paid', { order: orderId, event: params.get('tc_event') || config.event });
+      try { localStorage.setItem(key, '1'); } catch (_) {}
+    }
+  }
 
   /* ---------- One hidden vendor trigger for all purchase buttons ---------- */
   // The site's own buttons keep their design and goals (app.js, analytics.js);
