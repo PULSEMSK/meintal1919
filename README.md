@@ -20,6 +20,14 @@ index.html (content), styles.css (design), integrations.js (external services co
 
 No changes to licensed font assets, CNAME or approved campaign imagery are needed when connecting the operator.
 
+## Private prices by promo code (BARS PASS, since 10)
+- A private link carries the Ticketscloud promo code: `https://meintal1919.ru/?promocode=<CODE>&utm_...`. The code itself is never stored in this repository and must not be published in it.
+- analytics.js keeps the code for the browser session (sessionStorage `meintal-promocode`) and removes `promocode` from the address bar before Metrica records the page, so the code is not in Metrica URLs and is not copied on with the page address. UTM tags stay in the URL.
+- ticketscloud.js puts the code on the hidden widget trigger as the vendor attribute `promocode` and the UTM tags as `data-tc-utm_source|medium|campaign|content|term`; tcwidget.js passes them to the widget as `promocode=` and `utm_*=`. Ticketscloud validates the code and computes the discount; the site never changes prices. An unknown or expired code is ignored by Ticketscloud: nominal prices, no message.
+- The code is never written into the buttons' href (Metrica trackLinks would report it); it is added only when the direct widget page is opened as a fallback.
+- Visitors from an ordinary link get nothing extra: no code, no notice. The widget's own "Есть промокод?" field is shown by Ticketscloud to everyone while the event has active codes.
+- Which tariffs a code discounts (e.g. VIP UPGRADE), its limits and dates are set in the Ticketscloud account (Продвижение → Промокоды), not here.
+
 ## Link previews and SEO
 robots.txt and sitemap.xml are in the root; update `lastmod` in sitemap.xml when content changes. Title/description target searches for the designer and the show (Сюзанна Барс, Maison Suzanna Bars, Mein Tal 1919). JSON-LD: Event (four ticket offers, performer, organizer) and FAQPage built from the visible FAQ; keep them identical to the page text. 404.html is a branded noindex page.
 Verification codes for Yandex Webmaster / Google Search Console go into index.html as `<meta name="yandex-verification">` and `<meta name="google-site-verification">`.
@@ -49,8 +57,8 @@ Goals: in Metrica, Goals → Add goal → type "JavaScript event", identifier ex
 | Identifier | When it fires |
 |---|---|
 | `ticket_click` | Any "Купить билет" button (param `button` = button id) |
-| `ticket_checkout` | Ticketscloud widget opened (param `via`: widget, or link without the widget) |
-| `ticket_paid` | Order paid: the buyer is back on the site with `tc_order_success` after payment (params `order`, `event`); once per order |
+| `ticket_checkout` | Ticketscloud widget opened (params `via`: widget, or link without the widget; `private_price`: opened with a private-link promo code) |
+| `ticket_paid` | Order paid: the buyer is back on the site with `tc_order_success` after payment (params `order`, `event`, `private_price`); once per order. Ticketscloud does not return the order amount to the page, so the goal carries no revenue |
 | `view_ticket_categories` | Ticket price list scrolled into view |
 | `view_ticket_purchase` | Final ticket section scrolled into view |
 | `accreditation_click` | Any "Аккредитация" button or menu item |
@@ -64,4 +72,4 @@ Goals: in Metrica, Goals → Add goal → type "JavaScript event", identifier ex
 Ticketscloud sends no payment event to the page; after payment it returns the buyer to this page with `?tcordersuccess=1&tc_order_success=<order id>&tc_event=<event id>` and shows its success screen. ticketscloud.js turns that return into `ticket_paid`. The widget iframe itself reports only to Ticketscloud's own Metrica counter, not to ours.
 
 ## UTM pass-through
-analytics.js keeps utm_source, utm_medium, utm_campaign, utm_content, utm_term and yclid of the visit for the browser session (sessionStorage; tags in the current URL win). With `ticketUrl` they are appended to the checkout link (existing parameters of the link are not overwritten) and all purchase links become real links. With a widget, `MEINTAL_OPEN_TICKETS(trigger, { utm })` receives them; they are also in `window.MEINTAL_UTM`.
+analytics.js keeps utm_source, utm_medium, utm_campaign, utm_content, utm_term and yclid of the visit for the browser session (sessionStorage; tags in the current URL win). With `ticketUrl` they are appended to the checkout link (existing parameters of the link are not overwritten) and all purchase links become real links. With a widget, `MEINTAL_OPEN_TICKETS(trigger, { utm })` receives them and ticketscloud.js hands them to the widget (`data-tc-utm_*`), so they reach Ticketscloud even after the tags have left the address bar; they are also in `window.MEINTAL_UTM`.
